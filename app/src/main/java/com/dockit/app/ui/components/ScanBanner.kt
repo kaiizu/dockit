@@ -22,6 +22,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import com.dockit.app.ui.text.tr
 import androidx.compose.ui.unit.sp
 
 @Composable
@@ -50,7 +51,7 @@ fun ScanBanner(onClick: () -> Unit, modifier: Modifier = Modifier) {
             Column(modifier = Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        text = "Escanear documento",
+                        text = tr("Escanear documento"),
                         style = MaterialTheme.typography.titleMedium.copy(fontSize = 16.sp),
                         color = MaterialTheme.colorScheme.onTertiaryContainer,
                     )
@@ -62,7 +63,7 @@ fun ScanBanner(onClick: () -> Unit, modifier: Modifier = Modifier) {
                             .padding(horizontal = 7.dp, vertical = 2.dp),
                     ) {
                         Text(
-                            text = "Nuevo",
+                            text = tr("Nuevo"),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onTertiary,
                         )
@@ -70,7 +71,7 @@ fun ScanBanner(onClick: () -> Unit, modifier: Modifier = Modifier) {
                 }
                 Spacer(Modifier.height(3.dp))
                 Text(
-                    text = "Detecta, recorta y mejora con la cámara.",
+                    text = tr("Detecta, recorta y mejora con la cámara."),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onTertiaryContainer.copy(alpha = 0.74f),
                 )

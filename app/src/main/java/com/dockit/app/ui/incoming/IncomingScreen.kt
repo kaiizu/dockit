@@ -46,6 +46,8 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.dockit.app.ui.text.AppStrings
+import com.dockit.app.ui.text.tr
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.dockit.app.DocKitApp
@@ -106,7 +108,10 @@ fun IncomingScreen(
             scope.launch {
                 val added = store.addFromUris(uris)
                 if (added == 0) {
-                    error = "No pudimos leer esos archivos. Deben ser PDF o Word."
+                    error = AppStrings.translate(
+                        context,
+                        "No pudimos leer esos archivos. Deben ser PDF o Word.",
+                    )
                 }
             }
         }
@@ -119,21 +124,21 @@ fun IncomingScreen(
 
     val primary = when {
         pdfs.size >= 2 -> IncomingAction(
-            label = "Unir ${pdfs.size} PDFs",
+            label = tr("Unir %d PDFs", pdfs.size),
             icon = Icons.AutoMirrored.Rounded.CallMerge,
         ) {
             pending.setMerge(pdfs.map { store.uriFor(it) })
             onNavigate(Routes.Merge)
         }
         pdfs.size == 1 -> IncomingAction(
-            label = "Comprimir PDF",
+            label = tr("Comprimir PDF"),
             icon = Icons.Rounded.ZoomInMap,
         ) {
             pending.setCompress(store.uriFor(pdfs.first()))
             onNavigate(Routes.Compress)
         }
         docs.size == 1 && pdfs.isEmpty() -> IncomingAction(
-            label = "Word a PDF",
+            label = tr("Word a PDF"),
             icon = Icons.Rounded.Description,
         ) {
             pending.setWord(store.uriFor(docs.first()))
@@ -145,15 +150,15 @@ fun IncomingScreen(
     val secondary = buildList {
         if (pdfs.size == 1) {
             add(
-                IncomingAction("Separar PDF", Icons.Rounded.CallSplit) {
+                IncomingAction(tr("Separar PDF"), Icons.Rounded.CallSplit) {
                     pending.setSplit(store.uriFor(pdfs.first()))
                     onNavigate(Routes.Split)
                 },
             )
         }
-        if (docs.size == 1 && primary?.label != "Word a PDF") {
+        if (docs.size == 1 && primary?.label != tr("Word a PDF")) {
             add(
-                IncomingAction("Word a PDF", Icons.Rounded.Description) {
+                IncomingAction(tr("Word a PDF"), Icons.Rounded.Description) {
                     pending.setWord(store.uriFor(docs.first()))
                     onNavigate(Routes.Word)
                 },
@@ -166,28 +171,28 @@ fun IncomingScreen(
     }
 
     ToolScreen(
-        title = "Recibidos",
-        subtitle = "Archivos que compartiste o abriste con DocKit. Elige qué hacer.",
+        title = tr("Recibidos"),
+        subtitle = tr("Archivos que compartiste o abriste con DocKit. Elige qué hacer."),
         onBack = onBack,
         error = error,
         onDismissError = { error = null },
         bottomBar = {
             ToolBottomBar(
                 hint = when {
-                    files.isEmpty() -> "Comparte un PDF o Word con DocKit desde WhatsApp."
-                    primary == null -> "Marca un PDF o un Word. Para unir, elige al menos 2 PDFs."
+                    files.isEmpty() -> tr("Comparte un PDF o Word con DocKit desde WhatsApp.")
+                    primary == null -> tr("Marca un PDF o un Word. Para unir, elige al menos 2 PDFs.")
                     else -> null
                 },
             ) {
                 if (files.isEmpty()) {
                     PrimaryButton(
-                        text = "Añadir archivos",
+                        text = tr("Añadir archivos"),
                         onClick = { picker.launch(pickMime) },
                         icon = Icons.Rounded.Add,
                     )
                 } else {
                     PrimaryButton(
-                        text = primary?.label ?: "Elige una acción",
+                        text = primary?.label ?: tr("Elige una acción"),
                         onClick = { primary?.onClick?.invoke() },
                         enabled = primary != null,
                         icon = primary?.icon,
@@ -198,23 +203,23 @@ fun IncomingScreen(
     ) {
         if (files.isEmpty()) {
             PickerCard(
-                title = "Añadir archivos",
-                subtitle = "PDF o Word desde WhatsApp, Descargas o cualquier app.",
+                title = tr("Añadir archivos"),
+                subtitle = tr("PDF o Word desde WhatsApp, Descargas o cualquier app."),
                 icon = Icons.Rounded.Inbox,
                 accent = ToolBlue,
                 onClick = { picker.launch(pickMime) },
             )
             Spacer(Modifier.height(12.dp))
             InfoNote(
-                text = "Desde WhatsApp también puedes compartir un documento con DocKit; aparecerá aquí.",
+                text = tr("Desde WhatsApp también puedes compartir un documento con DocKit; aparecerá aquí."),
                 icon = Icons.Rounded.Inbox,
             )
         } else {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                SectionTitle("Archivos recibidos")
+                SectionTitle(tr("Archivos recibidos"))
                 Spacer(Modifier.weight(1f))
                 Text(
-                    text = if (files.size == 1) "1 archivo" else "${files.size} archivos",
+                    text = tr(if (files.size == 1) "1 archivo" else "%d archivos", files.size),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -232,16 +237,16 @@ fun IncomingScreen(
             }
             Spacer(Modifier.height(10.dp))
             CompactButton(
-                text = "Añadir más",
+                text = tr("Añadir más"),
                 onClick = { picker.launch(pickMime) },
                 icon = Icons.Rounded.Add,
             )
             Spacer(Modifier.height(8.dp))
-            TextLinkButton(text = "Vaciar recibidos", onClick = { showClearDialog = true })
+            TextLinkButton(text = tr("Vaciar recibidos"), onClick = { showClearDialog = true })
 
             if (secondary.isNotEmpty()) {
                 Spacer(Modifier.height(16.dp))
-                SectionTitle("Otras acciones")
+                SectionTitle(tr("Otras acciones"))
                 Spacer(Modifier.height(8.dp))
                 secondary.forEach { action ->
                     SecondaryButton(
@@ -255,7 +260,7 @@ fun IncomingScreen(
             }
             Spacer(Modifier.height(10.dp))
             InfoNote(
-                text = "Los archivos se guardan en DocKit hasta que los borres. Elige la acción con la selección de arriba.",
+                text = tr("Los archivos se guardan en DocKit hasta que los borres. Elige la acción con la selección de arriba."),
                 icon = Icons.Rounded.Inbox,
             )
         }
@@ -264,20 +269,20 @@ fun IncomingScreen(
     if (showClearDialog) {
         AlertDialog(
             onDismissRequest = { showClearDialog = false },
-            title = { Text("¿Vaciar Recibidos?") },
-            text = { Text("Se eliminarán las copias guardadas en DocKit.") },
+            title = { Text(tr("¿Vaciar Recibidos?")) },
+            text = { Text(tr("Se eliminarán las copias guardadas en DocKit.")) },
             confirmButton = {
                 TextButton(onClick = {
                     store.clear()
                     selected.clear()
                     showClearDialog = false
                 }) {
-                    Text("Vaciar")
+                    Text(tr("Vaciar"))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showClearDialog = false }) {
-                    Text("Cancelar")
+                    Text(tr("Cancelar"))
                 }
             },
             shape = RoundedCornerShape(24.dp),
@@ -327,7 +332,7 @@ private fun IncomingFileRow(
         }
         AppIconButton(
             icon = Icons.Rounded.Close,
-            contentDescription = "Quitar de Recibidos",
+            contentDescription = tr("Quitar de Recibidos"),
             onClick = onRemove,
             container = MaterialTheme.colorScheme.errorContainer,
             tint = MaterialTheme.colorScheme.error,

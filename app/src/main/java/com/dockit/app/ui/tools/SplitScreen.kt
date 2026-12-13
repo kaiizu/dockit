@@ -37,6 +37,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import com.dockit.app.ui.text.tr
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -76,8 +77,8 @@ fun SplitScreen(onBack: () -> Unit) {
     } else {
         Box(modifier = Modifier.fillMaxSize()) {
             ToolScreen(
-                title = "Separar PDF",
-                subtitle = "Elige un PDF y reparte sus páginas como quieras.",
+                title = tr("Separar PDF"),
+                subtitle = tr("Elige un PDF y reparte sus páginas como quieras."),
                 onBack = onBack,
                 backEnabled = !operation.working,
                 error = operation.error ?: state.pickError,
@@ -88,19 +89,19 @@ fun SplitScreen(onBack: () -> Unit) {
                 bottomBar = {
                     val pdf = state.pdf
                     val hint = when {
-                        pdf == null -> "Elige un PDF para empezar."
+                        pdf == null -> tr("Elige un PDF para empezar.")
                         !state.everyPage && state.partErrors.any { it != null } ->
-                            "Revisa las páginas marcadas."
-                        state.duplicateError != null -> "Hay páginas repetidas entre partes."
+                            tr("Revisa las páginas marcadas.")
+                        state.duplicateError != null -> tr("Hay páginas repetidas entre partes.")
                         else -> null
                     }
                     val buttonText = when {
-                        pdf == null -> "Separar PDF"
+                        pdf == null -> tr("Separar PDF")
                         state.everyPage -> {
-                            if (pdf.pages == 1) "Guardar PDF" else "Separar en ${pdf.pages} PDF"
+                            if (pdf.pages == 1) tr("Guardar PDF") else tr("Separar en %d PDF", pdf.pages)
                         }
-                        state.partsCount == 1 -> "Guardar páginas"
-                        else -> "Separar en ${state.partsCount} partes"
+                        state.partsCount == 1 -> tr("Guardar páginas")
+                        else -> tr("Separar en %d partes", state.partsCount)
                     }
                     ToolBottomBar(hint = hint) {
                         PrimaryButton(
@@ -114,8 +115,8 @@ fun SplitScreen(onBack: () -> Unit) {
                 val pdf = state.pdf
                 if (pdf == null) {
                     PickerCard(
-                        title = "Elegir un PDF",
-                        subtitle = "Toca para buscar en tu teléfono.",
+                        title = tr("Elegir un PDF"),
+                        subtitle = tr("Toca para buscar en tu teléfono."),
                         icon = Icons.Rounded.CallSplit,
                         accent = ToolTeal,
                         onClick = { picker.launch(arrayOf("application/pdf")) },
@@ -139,13 +140,13 @@ fun SplitScreen(onBack: () -> Unit) {
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Una página por archivo",
+                                text = tr("Una página por archivo"),
                                 style = MaterialTheme.typography.titleMedium.copy(fontSize = 15.sp),
                                 color = MaterialTheme.colorScheme.onSurface,
                             )
                             Spacer(Modifier.height(3.dp))
                             Text(
-                                text = "Crea un PDF por cada página.",
+                                text = tr("Crea un PDF por cada página."),
                                 style = MaterialTheme.typography.labelMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -164,14 +165,17 @@ fun SplitScreen(onBack: () -> Unit) {
                     if (state.everyPage) {
                         Spacer(Modifier.height(12.dp))
                         val note = if (pdf.pages == 1) {
-                            "Este PDF tiene 1 página. Se guardará un PDF."
+                            tr("Este PDF tiene 1 página. Se guardará un PDF.")
                         } else {
-                            "Se creará un ZIP con ${pdf.pages} PDF, uno por página. El PDF original no se modifica."
+                            tr(
+                                "Se creará un ZIP con %d PDF, uno por página. El PDF original no se modifica.",
+                                pdf.pages,
+                            )
                         }
                         InfoNote(text = note, icon = Icons.Rounded.Info)
                     } else {
                         Spacer(Modifier.height(18.dp))
-                        SectionTitle("¿En cuántas partes?")
+                        SectionTitle(tr("¿En cuántas partes?"))
                         Spacer(Modifier.height(10.dp))
                         PartsStepper(
                             count = state.partsCount,
@@ -185,14 +189,14 @@ fun SplitScreen(onBack: () -> Unit) {
                                 horizontalArrangement = Arrangement.End,
                             ) {
                                 TextLinkButton(
-                                    text = "Repartir automáticamente",
+                                    text = tr("Repartir automáticamente"),
                                     onClick = viewModel::repartirAutomaticamente,
                                 )
                             }
                         } else {
                             Spacer(Modifier.height(10.dp))
                             Text(
-                                text = "Se guardará un PDF con las páginas que elijas.",
+                                text = tr("Se guardará un PDF con las páginas que elijas."),
                                 style = MaterialTheme.typography.labelMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.padding(horizontal = 2.dp),
@@ -221,13 +225,16 @@ fun SplitScreen(onBack: () -> Unit) {
                             Spacer(Modifier.height(12.dp))
                             val missing = PageRanges.formatPreview(state.missingPages)
                             InlineMessage(
-                                text = "Quedan fuera las páginas $missing. Se guardarán solo las que elegiste.",
+                                text = tr(
+                                    "Quedan fuera las páginas %s. Se guardarán solo las que elegiste.",
+                                    missing,
+                                ),
                             )
                         }
 
                         Spacer(Modifier.height(16.dp))
                         InfoNote(
-                            text = "El PDF original no se modifica. Si hay más de una parte, se guardan en un ZIP.",
+                            text = tr("El PDF original no se modifica. Si hay más de una parte, se guardan en un ZIP."),
                             icon = Icons.Rounded.Info,
                         )
                     }
@@ -243,7 +250,7 @@ fun SplitScreen(onBack: () -> Unit) {
                         )
                         Spacer(Modifier.width(9.dp))
                         Text(
-                            text = "Leyendo el PDF…",
+                            text = tr("Leyendo el PDF."),
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -271,14 +278,14 @@ private fun PartsStepper(
     ) {
         Column(modifier = Modifier.weight(1f)) {
             Text(
-                text = if (count == 1) "1 parte" else "$count partes",
+                text = if (count == 1) tr("1 parte") else "$count partes",
                 style = MaterialTheme.typography.titleMedium.copy(fontSize = 16.sp),
                 color = MaterialTheme.colorScheme.onSurface,
             )
             Spacer(Modifier.height(3.dp))
             Text(
                 text = if (count == 1) {
-                    "Puedes elegir un rango de páginas."
+                    tr("Puedes elegir un rango de páginas.")
                 } else {
                     "Toca + o − para cambiar el número."
                 },
@@ -288,7 +295,7 @@ private fun PartsStepper(
         }
         AppIconButton(
             icon = Icons.Rounded.Remove,
-            contentDescription = "Quitar una parte",
+            contentDescription = tr("Quitar una parte"),
             onClick = { onChange(count - 1) },
             enabled = count > 1,
             container = MaterialTheme.colorScheme.surfaceVariant,
@@ -304,7 +311,7 @@ private fun PartsStepper(
         }
         AppIconButton(
             icon = Icons.Rounded.Add,
-            contentDescription = "Añadir una parte",
+            contentDescription = tr("Añadir una parte"),
             onClick = { onChange(count + 1) },
             enabled = count < max,
             container = MaterialTheme.colorScheme.surfaceVariant,
@@ -331,16 +338,16 @@ private fun PartCard(
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
-                text = "Parte ${index + 1}",
+                text = tr("Parte %d", index + 1),
                 style = MaterialTheme.typography.titleMedium.copy(fontSize = 15.sp),
                 color = MaterialTheme.colorScheme.onSurface,
             )
             Spacer(Modifier.weight(1f))
             Text(
                 text = if (pageCount > 0) {
-                    if (pageCount == 1) "1 página" else "$pageCount páginas"
+                    tr(if (pageCount == 1) "1 página" else "%d páginas", pageCount)
                 } else {
-                    "Sin páginas"
+                    tr("Sin páginas")
                 },
                 style = MaterialTheme.typography.labelMedium,
                 color = if (pageCount > 0) {
@@ -355,8 +362,8 @@ private fun PartCard(
             value = input,
             onValueChange = onChange,
             modifier = Modifier.fillMaxWidth(),
-            label = { Text("Páginas") },
-            placeholder = { Text("Ej. 1-6") },
+            label = { Text(tr("Páginas")) },
+            placeholder = { Text(tr("Ej. 1-6")) },
             singleLine = true,
             isError = error != null,
             supportingText = if (error != null) {

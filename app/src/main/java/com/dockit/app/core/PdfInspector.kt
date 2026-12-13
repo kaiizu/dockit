@@ -9,6 +9,7 @@ import com.tom_roush.pdfbox.pdmodel.PDDocument
 import com.tom_roush.pdfbox.pdmodel.encryption.InvalidPasswordException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import java.util.Locale
 import java.util.zip.ZipFile
 
 object PdfInspector {
@@ -17,7 +18,8 @@ object PdfInspector {
 
     suspend fun inspect(context: Context, uri: Uri, temp: TempFiles): PdfItem =
         withContext(Dispatchers.IO) {
-            val name = context.displayName(uri) ?: "Documento.pdf"
+            val name = context.displayName(uri)
+                ?: if (Locale.getDefault().language == "en") "Document.pdf" else "Documento.pdf"
             val size = context.fileSize(uri)
             val file = try {
                 temp.copyFrom(uri, ".pdf")
@@ -40,7 +42,8 @@ object PdfInspector {
 
     suspend fun inspectWord(context: Context, uri: Uri, temp: TempFiles): WordItem =
         withContext(Dispatchers.IO) {
-            val name = context.displayName(uri) ?: "Documento.docx"
+            val name = context.displayName(uri)
+                ?: if (Locale.getDefault().language == "en") "Document.docx" else "Documento.docx"
             val size = context.fileSize(uri)
             val file = try {
                 temp.copyFrom(uri, ".docx")

@@ -9,6 +9,7 @@ import com.dockit.app.core.friendlyError
 import com.dockit.app.data.OperationState
 import com.dockit.app.data.ToolKind
 import com.dockit.app.data.ToolResult
+import com.dockit.app.ui.text.AppStrings
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -25,6 +26,9 @@ abstract class BaseToolViewModel(application: Application) : AndroidViewModel(ap
         get() = (getApplication<Application>() as DocKitApp).container
 
     protected abstract val tool: ToolKind
+
+    protected fun tr(spanish: String, vararg args: Any): String =
+        AppStrings.format(getApplication(), spanish, *args)
 
     private val _operation = MutableStateFlow(OperationState())
     val operation = _operation.asStateFlow()
@@ -63,7 +67,14 @@ abstract class BaseToolViewModel(application: Application) : AndroidViewModel(ap
                 throw cancelled
             } catch (t: Throwable) {
                 if (operationJob === currentJob) {
-                    _operation.value = OperationState(error = friendlyError(t))
+                    val message = friendlyError(t)
+                    _operation.value = OperationState(
+                        error = AppStrings.format(
+                            getApplication(),
+                            message.spanish,
+                            *message.args.toTypedArray(),
+                        ),
+                    )
                 }
             }
         }

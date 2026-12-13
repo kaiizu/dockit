@@ -8,6 +8,7 @@ import android.graphics.Color
 import android.graphics.Matrix
 import android.net.Uri
 import androidx.exifinterface.media.ExifInterface
+import com.dockit.app.data.LocalizedText
 import com.dockit.app.data.SavedFile
 import com.dockit.app.data.ToolResult
 import com.tom_roush.pdfbox.pdmodel.PDDocument
@@ -73,7 +74,13 @@ class PhotoPdfBuilder(
             val saved: SavedFile = store.save(outputName, "application/pdf") { out ->
                 output.inputStream().use { it.copyTo(out) }
             }
-            ToolResult(saved, if (uris.size == 1) "1 foto · A4" else "${uris.size} fotos · A4")
+            ToolResult(
+                saved,
+                LocalizedText(
+                    if (uris.size == 1) "1 foto · A4" else "%d fotos · A4",
+                    listOf(uris.size),
+                ),
+            )
         } finally {
             document.close()
             output.delete()

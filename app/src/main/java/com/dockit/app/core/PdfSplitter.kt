@@ -38,11 +38,11 @@ class PdfSplitter(
                 if (parts.isEmpty()) throw ToolException("No hay ninguna parte para crear.")
                 parts.forEach { part ->
                     if (part.pages.isEmpty()) {
-                        throw ToolException("La parte ${part.label} no tiene páginas.")
+                        throw ToolException("La parte %s no tiene páginas.", listOf(part.label))
                     }
                     part.pages.forEach { page ->
                         if (page < 1 || page > pageCount) {
-                            throw ToolException("La página $page no existe en este PDF.")
+                            throw ToolException("La página %d no existe en este PDF.", listOf(page))
                         }
                     }
                 }

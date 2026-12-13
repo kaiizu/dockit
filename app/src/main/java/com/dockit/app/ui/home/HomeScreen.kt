@@ -43,6 +43,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import com.dockit.app.R
 import androidx.compose.ui.unit.dp
+import com.dockit.app.ui.text.AppStrings
+import com.dockit.app.ui.text.tr
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -84,24 +86,30 @@ fun HomeScreen(
     val context = LocalContext.current
     val store = remember { (context.applicationContext as DocKitApp).container.files }
 
-    val tools = remember {
-        listOf(
-            HomeTool(Routes.Split, "Separar PDF", "Divide un PDF en páginas.", Icons.Rounded.CallSplit, ToolTeal),
-            HomeTool(Routes.Photo, "Fotos a PDF", "Tus fotos, en un PDF.", Icons.Rounded.PhotoLibrary, ToolAmber),
-            HomeTool(Routes.Word, "Word a PDF", "Tu Word, en PDF.", Icons.Rounded.Description, ToolBlue),
-            HomeTool(Routes.Compress, "Comprimir PDF", "Reduce el peso del archivo.", Icons.Rounded.ZoomInMap, ToolRose),
-        )
-    }
+    val tools = listOf(
+        HomeTool(Routes.Split, tr("Separar PDF"), tr("Divide un PDF en páginas."), Icons.Rounded.CallSplit, ToolTeal),
+        HomeTool(Routes.Photo, tr("Fotos a PDF"), tr("Tus fotos, en un PDF."), Icons.Rounded.PhotoLibrary, ToolAmber),
+        HomeTool(Routes.Word, tr("Word a PDF"), tr("Tu Word, en PDF."), Icons.Rounded.Description, ToolBlue),
+        HomeTool(Routes.Compress, tr("Comprimir PDF"), tr("Reduce el peso del archivo."), Icons.Rounded.ZoomInMap, ToolRose),
+    )
 
     fun open(recent: RecentFile) {
         if (!store.open(recent.toSavedFile())) {
-            Toast.makeText(context, "No hay una app para abrir este archivo.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(
+                context,
+                AppStrings.translate(context, "No hay una app para abrir este archivo."),
+                Toast.LENGTH_SHORT,
+            ).show()
         }
     }
 
     fun share(recent: RecentFile) {
         if (!store.share(recent.toSavedFile())) {
-            Toast.makeText(context, "No hay una app para compartir.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(
+                context,
+                AppStrings.translate(context, "No hay una app para compartir."),
+                Toast.LENGTH_SHORT,
+            ).show()
         }
     }
 
@@ -134,7 +142,7 @@ fun HomeScreen(
                 Box {
                     AppIconButton(
                         icon = Icons.Rounded.Inbox,
-                        contentDescription = "Recibidos",
+                        contentDescription = tr("Recibidos"),
                         onClick = onOpenReceived,
                         container = MaterialTheme.colorScheme.surface,
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -161,7 +169,7 @@ fun HomeScreen(
                 Spacer(Modifier.width(8.dp))
                 AppIconButton(
                     icon = Icons.Rounded.History,
-                    contentDescription = "Recientes",
+                    contentDescription = tr("Recientes"),
                     onClick = { onNavigate(Routes.Recents) },
                     container = MaterialTheme.colorScheme.surface,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -173,13 +181,13 @@ fun HomeScreen(
         item {
             Spacer(Modifier.height(26.dp))
             Text(
-                text = "¿Qué quieres hacer?",
+                text = tr("¿Qué quieres hacer?"),
                 style = MaterialTheme.typography.displayMedium,
                 color = MaterialTheme.colorScheme.onBackground,
             )
             Spacer(Modifier.height(7.dp))
             Text(
-                text = "Herramientas simples para tus documentos. Todo se queda en tu teléfono.",
+                text = tr("Herramientas simples para tus documentos. Todo se queda en tu teléfono."),
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -187,8 +195,8 @@ fun HomeScreen(
         item {
             Spacer(Modifier.height(24.dp))
             HeroToolCard(
-                title = "Unir PDF",
-                subtitle = "Junta varios archivos en uno solo.",
+                title = tr("Unir PDF"),
+                subtitle = tr("Junta varios archivos en uno solo."),
                 onClick = { onNavigate(Routes.Merge) },
             )
         }
@@ -232,10 +240,10 @@ fun HomeScreen(
             item {
                 Spacer(Modifier.height(28.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    SectionTitle("Recientes")
+                    SectionTitle(tr("Recientes"))
                     Spacer(Modifier.weight(1f))
                     TextLinkButton(
-                        text = "Ver todo",
+                        text = tr("Ver todo"),
                         onClick = { onNavigate(Routes.Recents) },
                     )
                 }

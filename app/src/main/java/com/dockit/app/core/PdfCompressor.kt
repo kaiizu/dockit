@@ -6,6 +6,7 @@ import android.graphics.pdf.PdfRenderer
 import android.net.Uri
 import android.os.ParcelFileDescriptor
 import com.dockit.app.data.CompressMode
+import com.dockit.app.data.LocalizedText
 import com.dockit.app.data.ToolResult
 import com.tom_roush.pdfbox.cos.COSDictionary
 import com.tom_roush.pdfbox.cos.COSName
@@ -65,10 +66,16 @@ class PdfCompressor(
             }
             val detail = if (useCandidate) {
                 val percent = (((originalSize - newSize) * 100) / originalSize).toInt()
-                val verb = if (percent > 0) "Ahorraste" else "Reducción"
-                "$verb $percent% · de ${formatBytes(originalSize)} a ${formatBytes(newSize)}"
+                LocalizedText(
+                    if (percent > 0) {
+                        "Ahorraste %d%% · de %s a %s"
+                    } else {
+                        "Reducción %d%% · de %s a %s"
+                    },
+                    listOf(percent, formatBytes(originalSize), formatBytes(newSize)),
+                )
             } else {
-                "No pudimos reducirlo más. Guardamos una copia del original."
+                LocalizedText("No pudimos reducirlo más. Guardamos una copia del original.")
             }
             ToolResult(saved, detail)
         } finally {

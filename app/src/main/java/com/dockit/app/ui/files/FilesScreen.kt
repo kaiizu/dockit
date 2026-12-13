@@ -28,6 +28,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.dockit.app.ui.text.AppStrings
+import com.dockit.app.ui.text.tr
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.dockit.app.DocKitApp
@@ -49,13 +51,21 @@ fun FilesScreen(onBack: () -> Unit) {
 
     fun open(recent: RecentFile) {
         if (!store.open(recent.toSavedFile())) {
-            Toast.makeText(context, "No hay una app para abrir este archivo.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(
+                context,
+                AppStrings.translate(context, "No hay una app para abrir este archivo."),
+                Toast.LENGTH_SHORT,
+            ).show()
         }
     }
 
     fun share(recent: RecentFile) {
         if (!store.share(recent.toSavedFile())) {
-            Toast.makeText(context, "No hay una app para compartir.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(
+                context,
+                AppStrings.translate(context, "No hay una app para compartir."),
+                Toast.LENGTH_SHORT,
+            ).show()
         }
     }
 
@@ -72,7 +82,7 @@ fun FilesScreen(onBack: () -> Unit) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 AppIconButton(
                     icon = Icons.Rounded.ArrowBack,
-                    contentDescription = "Volver",
+                    contentDescription = tr("Volver"),
                     onClick = onBack,
                     container = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.8f),
                 )
@@ -85,13 +95,13 @@ fun FilesScreen(onBack: () -> Unit) {
             }
             Spacer(Modifier.height(18.dp))
             Text(
-                text = "Recientes",
+                text = tr("Recientes"),
                 style = MaterialTheme.typography.displayMedium,
                 color = MaterialTheme.colorScheme.onBackground,
             )
             Spacer(Modifier.height(6.dp))
             Text(
-                text = "Tus archivos, siempre a mano.",
+                text = tr("Tus archivos, siempre a mano."),
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -114,21 +124,21 @@ fun FilesScreen(onBack: () -> Unit) {
                     )
                     Spacer(Modifier.height(18.dp))
                     Text(
-                        text = "Aquí verás tus archivos",
+                        text = tr("Aquí verás tus archivos"),
                         style = MaterialTheme.typography.titleLarge,
                         color = MaterialTheme.colorScheme.onBackground,
                         textAlign = TextAlign.Center,
                     )
                     Spacer(Modifier.height(6.dp))
                     Text(
-                        text = "Cuando crees un PDF, aparecerá en esta lista.",
+                        text = tr("Cuando crees un PDF, aparecerá en esta lista."),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center,
                     )
                     Spacer(Modifier.height(22.dp))
                     PrimaryButton(
-                        text = "Crear mi primer PDF",
+                        text = tr("Crear mi primer PDF"),
                         onClick = onBack,
                         modifier = Modifier.fillMaxWidth(0.8f),
                     )

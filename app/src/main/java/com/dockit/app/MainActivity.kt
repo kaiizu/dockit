@@ -10,6 +10,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.lifecycleScope
 import com.dockit.app.ui.nav.DocKitNavHost
+import com.dockit.app.ui.text.AppStrings
 import com.dockit.app.ui.theme.DocKitTheme
 import kotlinx.coroutines.launch
 
@@ -54,7 +55,10 @@ class MainActivity : ComponentActivity() {
             } else {
                 Toast.makeText(
                     this@MainActivity,
-                    "No pudimos abrir ese archivo. Prueba a compartirlo como PDF o Word.",
+                    AppStrings.translate(
+                        this@MainActivity,
+                        "No pudimos abrir ese archivo. Prueba a compartirlo como PDF o Word.",
+                    ),
                     Toast.LENGTH_LONG,
                 ).show()
             }

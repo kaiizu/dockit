@@ -37,6 +37,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import com.dockit.app.ui.text.tr
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -75,8 +76,8 @@ fun CompressScreen(onBack: () -> Unit) {
     } else {
         Box(modifier = Modifier.fillMaxSize()) {
             ToolScreen(
-                title = "Comprimir PDF",
-                subtitle = "Reduce el peso para compartirlo más rápido.",
+                title = tr("Comprimir PDF"),
+                subtitle = tr("Reduce el peso para compartirlo más rápido."),
                 onBack = onBack,
                 backEnabled = !operation.working,
                 error = operation.error ?: state.pickError,
@@ -86,10 +87,10 @@ fun CompressScreen(onBack: () -> Unit) {
                 },
                 bottomBar = {
                     ToolBottomBar(
-                        hint = if (state.pdf == null) "Elige un PDF para empezar." else null,
+                        hint = if (state.pdf == null) tr("Elige un PDF para empezar.") else null,
                     ) {
                         PrimaryButton(
-                            text = "Comprimir PDF",
+                            text = tr("Comprimir PDF"),
                             onClick = viewModel::compress,
                             enabled = state.pdf != null && !state.inspecting && !operation.working,
                         )
@@ -99,8 +100,8 @@ fun CompressScreen(onBack: () -> Unit) {
                 val pdf = state.pdf
                 if (pdf == null) {
                     PickerCard(
-                        title = "Elegir un PDF",
-                        subtitle = "Toca para buscar en tu teléfono.",
+                        title = tr("Elegir un PDF"),
+                        subtitle = tr("Toca para buscar en tu teléfono."),
                         icon = Icons.Rounded.ZoomInMap,
                         accent = ToolRose,
                         onClick = { picker.launch(arrayOf("application/pdf")) },
@@ -113,19 +114,19 @@ fun CompressScreen(onBack: () -> Unit) {
                         onRemove = viewModel::remove,
                     )
                     Spacer(Modifier.height(18.dp))
-                    SectionTitle("Nivel de compresión")
+                    SectionTitle(tr("Nivel de compresión"))
                     Spacer(Modifier.height(10.dp))
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         CompressOption(
-                            title = "Equilibrado",
-                            subtitle = "Mantiene el texto nítido y reduce las imágenes.",
+                            title = tr("Equilibrado"),
+                            subtitle = tr("Mantiene el texto nítido y reduce las imágenes."),
                             selected = state.mode == CompressMode.Balanced,
                             recommended = true,
                             onClick = { viewModel.setMode(CompressMode.Balanced) },
                         )
                         CompressOption(
-                            title = "Máxima reducción",
-                            subtitle = "Convierte las páginas en imagen. No podrás copiar ni buscar el texto.",
+                            title = tr("Máxima reducción"),
+                            subtitle = tr("Convierte las páginas en imagen. No podrás copiar ni buscar el texto."),
                             selected = state.mode == CompressMode.Maximum,
                             recommended = false,
                             onClick = { viewModel.setMode(CompressMode.Maximum) },
@@ -133,7 +134,7 @@ fun CompressScreen(onBack: () -> Unit) {
                     }
                     Spacer(Modifier.height(14.dp))
                     InfoNote(
-                        text = "El PDF original no se modifica. Guardamos una copia nueva.",
+                        text = tr("El PDF original no se modifica. Guardamos una copia nueva."),
                         icon = Icons.Rounded.Info,
                     )
                 }
@@ -148,7 +149,7 @@ fun CompressScreen(onBack: () -> Unit) {
                         )
                         Spacer(Modifier.width(9.dp))
                         Text(
-                            text = "Leyendo el PDF…",
+                            text = tr("Leyendo el PDF."),
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -215,7 +216,7 @@ private fun CompressOption(
                             .padding(horizontal = 7.dp, vertical = 2.dp),
                     ) {
                         Text(
-                            text = "Recomendado",
+                            text = tr("Recomendado"),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onPrimary,
                         )

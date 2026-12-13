@@ -21,6 +21,9 @@ import java.io.OutputStream
 
 class FileStore(private val context: Context) {
 
+    private fun isEnglish(): Boolean =
+        context.resources.configuration.locales[0].language == "en"
+
     suspend fun save(
         name: String,
         mime: String,
@@ -57,7 +60,13 @@ class FileStore(private val context: Context) {
         }
         val size = querySize(uri)
         val actualName = queryDisplayName(uri) ?: name
-        return SavedFile(uri, actualName, mime, size, "Descargas/DocKit")
+        return SavedFile(
+            uri,
+            actualName,
+            mime,
+            size,
+            if (isEnglish()) "Downloads/DocKit" else "Descargas/DocKit",
+        )
     }
 
     private fun saveToAppStorage(name: String, mime: String, writer: (OutputStream) -> Unit): SavedFile {
@@ -71,7 +80,13 @@ class FileStore(private val context: Context) {
             throw t
         }
         val uri = FileProvider.getUriForFile(context, context.packageName + ".fileprovider", file)
-        return SavedFile(uri, file.name, mime, file.length(), "Almacenamiento de DocKit")
+        return SavedFile(
+            uri,
+            file.name,
+            mime,
+            file.length(),
+            if (isEnglish()) "DocKit storage" else "Almacenamiento de DocKit",
+        )
     }
 
     private fun queryDisplayName(uri: Uri): String? {

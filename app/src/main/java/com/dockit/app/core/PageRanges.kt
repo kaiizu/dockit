@@ -12,17 +12,28 @@ object PageRanges {
             if (part.isBlank()) return@forEach
             if (part.contains('-')) {
                 val pieces = part.split('-')
-                if (pieces.size != 2) throw ToolException("El rango $part no es válido.")
-                val start = pieces[0].toIntOrNull() ?: throw ToolException("El rango $part no es válido.")
-                val end = pieces[1].toIntOrNull() ?: throw ToolException("El rango $part no es válido.")
+                if (pieces.size != 2) {
+                    throw ToolException("El rango %s no es válido.", listOf(part))
+                }
+                val start = pieces[0].toIntOrNull()
+                    ?: throw ToolException("El rango %s no es válido.", listOf(part))
+                val end = pieces[1].toIntOrNull()
+                    ?: throw ToolException("El rango %s no es válido.", listOf(part))
                 if (start < 1 || end < start || end > pageCount) {
-                    throw ToolException("El rango $part no existe en este PDF (tiene $pageCount páginas).")
+                    throw ToolException(
+                    "El rango %s no existe en este PDF (tiene %d páginas).",
+                    listOf(part, pageCount),
+                )
                 }
                 for (page in start..end) pages.add(page)
             } else {
-                val page = part.toIntOrNull() ?: throw ToolException("El número $part no es válido.")
+                val page = part.toIntOrNull()
+                ?: throw ToolException("El número %s no es válido.", listOf(part))
                 if (page < 1 || page > pageCount) {
-                    throw ToolException("La página $page no existe en este PDF (tiene $pageCount páginas).")
+                    throw ToolException(
+                    "La página %d no existe en este PDF (tiene %d páginas).",
+                    listOf(page, pageCount),
+                )
                 }
                 pages.add(page)
             }

@@ -37,6 +37,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.dp
+import com.dockit.app.ui.text.tr
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.dockit.app.data.PdfItem
@@ -107,10 +108,14 @@ fun MergeScreen(onBack: () -> Unit) {
                 containerColor = MaterialTheme.colorScheme.background,
                 bottomBar = {
                     ToolBottomBar(
-                        hint = if (displayFiles.size < 2) "Elige al menos 2 archivos PDF." else null,
+                        hint = if (displayFiles.size < 2) tr("Elige al menos 2 archivos PDF.") else null,
                     ) {
                         PrimaryButton(
-                            text = if (displayFiles.size > 1) "Unir ${displayFiles.size} PDFs" else "Unir PDFs",
+                            text = if (displayFiles.size > 1) {
+                                tr("Unir %d PDFs", displayFiles.size)
+                            } else {
+                                tr("Unir PDFs")
+                            },
                             onClick = viewModel::merge,
                             enabled = displayFiles.size >= 2 && !inspecting && !operation.working,
                         )
@@ -130,7 +135,7 @@ fun MergeScreen(onBack: () -> Unit) {
                     ) {
                         AppIconButton(
                             icon = Icons.AutoMirrored.Rounded.ArrowBack,
-                            contentDescription = "Volver",
+                            contentDescription = tr("Volver"),
                             onClick = onBack,
                             container = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.8f),
                             enabled = !operation.working,
@@ -144,14 +149,14 @@ fun MergeScreen(onBack: () -> Unit) {
                     }
                     Spacer(Modifier.height(18.dp))
                     Text(
-                        text = "Unir PDF",
+                        text = tr("Unir PDF"),
                         style = MaterialTheme.typography.displayMedium,
                         color = MaterialTheme.colorScheme.onBackground,
                         modifier = Modifier.padding(horizontal = 20.dp),
                     )
                     Spacer(Modifier.height(6.dp))
                     Text(
-                        text = "Elige dos o más archivos PDF. Puedes cambiar el orden.",
+                        text = tr("Elige dos o más archivos PDF. Puedes cambiar el orden."),
                         style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(horizontal = 20.dp),
@@ -179,7 +184,7 @@ fun MergeScreen(onBack: () -> Unit) {
                             )
                             Spacer(Modifier.width(9.dp))
                             Text(
-                                text = "Leyendo archivos…",
+                                text = tr("Leyendo archivos."),
                                 style = MaterialTheme.typography.labelMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -189,15 +194,15 @@ fun MergeScreen(onBack: () -> Unit) {
                     if (displayFiles.isEmpty()) {
                         Column(modifier = Modifier.padding(horizontal = 20.dp)) {
                             PickerCard(
-                                title = "Elegir PDFs",
-                                subtitle = "Puedes elegir varios a la vez.",
+                                title = tr("Elegir PDFs"),
+                                subtitle = tr("Puedes elegir varios a la vez."),
                                 icon = Icons.AutoMirrored.Rounded.CallMerge,
                                 accent = ToolViolet,
                                 onClick = { picker.launch(arrayOf("application/pdf")) },
                             )
                             Spacer(Modifier.height(12.dp))
                             InfoNote(
-                                text = "Arrastra el asa de la izquierda o usa Subir y Bajar. Se unen en el orden de la lista.",
+                                text = tr("Arrastra el asa de la izquierda o usa Subir y Bajar. Se unen en el orden de la lista."),
                                 icon = Icons.Rounded.Info,
                             )
                         }
@@ -208,10 +213,10 @@ fun MergeScreen(onBack: () -> Unit) {
                                 .padding(horizontal = 20.dp),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            SectionTitle("Tus archivos PDF")
+                            SectionTitle(tr("Tus archivos PDF"))
                             Spacer(Modifier.weight(1f))
                             Text(
-                                text = "${displayFiles.size} elegidos",
+                                text = tr("%d elegidos", displayFiles.size),
                                 style = MaterialTheme.typography.labelMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -271,14 +276,14 @@ fun MergeScreen(onBack: () -> Unit) {
                             item(key = "add-more") {
                                 Spacer(Modifier.height(2.dp))
                                 CompactButton(
-                                    text = "Añadir más",
+                                    text = tr("Añadir más"),
                                     onClick = { picker.launch(arrayOf("application/pdf")) },
                                     icon = Icons.Rounded.Add,
                                 )
                             }
                             item(key = "info-note") {
                                 InfoNote(
-                                    text = "Arrastra el asa de la izquierda o usa Subir y Bajar. Se unen en el orden de la lista.",
+                                    text = tr("Arrastra el asa de la izquierda o usa Subir y Bajar. Se unen en el orden de la lista."),
                                     icon = Icons.Rounded.Info,
                                 )
                             }

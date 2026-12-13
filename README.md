@@ -9,7 +9,7 @@
 DocKit is a small Android app for everyday PDF work. Everything runs on the
 device: no account, no upload, and no internet permission.
 
-> The app interface is currently in Spanish.
+> The app interface is available in Spanish and English and follows the system language.
 
 ## Features
 

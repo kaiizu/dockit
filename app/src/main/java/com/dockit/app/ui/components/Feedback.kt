@@ -33,6 +33,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.dockit.app.ui.text.tr
 import com.dockit.app.ui.theme.EaseOut
 import com.dockit.app.ui.theme.LocalReducedMotion
 
@@ -80,7 +81,7 @@ fun ErrorBanner(
             )
             AppIconButton(
                 icon = Icons.Rounded.Close,
-                contentDescription = "Cerrar aviso",
+                contentDescription = tr("Cerrar aviso"),
                 onClick = onDismiss,
                 container = MaterialTheme.colorScheme.onErrorContainer.copy(alpha = 0.08f),
                 tint = MaterialTheme.colorScheme.onErrorContainer,
@@ -196,7 +197,7 @@ fun TrustFooter(modifier: Modifier = Modifier) {
         )
         Spacer(Modifier.width(6.dp))
         Text(
-            text = "Sin internet. Tus archivos no salen de tu teléfono.",
+            text = tr("Sin internet. Tus archivos no salen de tu teléfono."),
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,

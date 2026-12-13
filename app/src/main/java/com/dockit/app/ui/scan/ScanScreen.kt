@@ -79,6 +79,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import com.dockit.app.ui.text.AppStrings
+import com.dockit.app.ui.text.tr
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import androidx.core.view.WindowCompat
@@ -123,7 +125,7 @@ fun ScanScreen(onBack: () -> Unit) {
     ) { granted ->
         hasPermission = granted
         if (!granted) {
-            Toast.makeText(context, "Sin cámara no podemos escanear.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, AppStrings.translate(context, "Sin cámara no podemos escanear."), Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -235,7 +237,7 @@ private fun ScanPermissionScreen(
         Row(modifier = Modifier.fillMaxWidth()) {
             AppIconButton(
                 icon = Icons.Rounded.Close,
-                contentDescription = "Cerrar",
+                contentDescription = tr("Cerrar"),
                 onClick = onBack,
                 container = MaterialTheme.colorScheme.surfaceVariant,
             )
@@ -249,26 +251,26 @@ private fun ScanPermissionScreen(
         )
         Spacer(Modifier.height(24.dp))
         Text(
-            text = "Activa la cámara",
+            text = tr("Activa la cámara"),
             style = MaterialTheme.typography.displayMedium,
             color = MaterialTheme.colorScheme.onBackground,
             textAlign = TextAlign.Center,
         )
         Spacer(Modifier.height(10.dp))
         Text(
-            text = "Usamos la cámara solo mientras escaneas. Todo se procesa en tu teléfono.",
+            text = tr("Usamos la cámara solo mientras escaneas. Todo se procesa en tu teléfono."),
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
         )
         Spacer(Modifier.height(28.dp))
         PrimaryButton(
-            text = "Permitir cámara",
+            text = tr("Permitir cámara"),
             onClick = onRequest,
             icon = Icons.Rounded.PhotoCamera,
         )
         Spacer(Modifier.height(10.dp))
-        TextLinkButton(text = "Abrir ajustes de la app", onClick = onOpenSettings)
+        TextLinkButton(text = tr("Abrir ajustes de la app"), onClick = onOpenSettings)
         Spacer(Modifier.weight(1f))
     }
 }
@@ -382,19 +384,19 @@ private fun ScanCameraScreen(
             ) {
                 GlassIconButton(
                     icon = Icons.Rounded.Close,
-                    contentDescription = "Cerrar escáner",
+                    contentDescription = tr("Cerrar escáner"),
                     onClick = close,
                 )
                 Spacer(Modifier.weight(1f))
                 Text(
-                    text = "Escanear",
+                    text = tr("Escanear"),
                     style = MaterialTheme.typography.labelLarge,
                     color = Color.White,
                 )
                 Spacer(Modifier.weight(1f))
                 GlassIconButton(
                     icon = if (state.flashOn) Icons.Rounded.FlashOn else Icons.Rounded.FlashOff,
-                    contentDescription = if (state.flashOn) "Apagar flash" else "Encender flash",
+                    contentDescription = if (state.flashOn) tr("Apagar flash") else tr("Encender flash"),
                     onClick = { viewModel.setFlash(!state.flashOn) },
                 )
             }
@@ -402,9 +404,9 @@ private fun ScanCameraScreen(
             val detected = state.quad != null
             GlassStatusPill(
                 text = when {
-                    state.capturing -> "Capturando…"
-                    detected -> "Documento detectado"
-                    else -> "Apunta al documento"
+                    state.capturing -> tr("Capturando.")
+                    detected -> tr("Documento detectado")
+                    else -> tr("Apunta al documento")
                 },
                 accent = detected || state.capturing,
                 dotColor = if (detected) Color(0xFF70F3BC) else Color.White.copy(alpha = 0.65f),
@@ -443,7 +445,7 @@ private fun ScanCameraScreen(
                 if (state.pages.isNotEmpty()) {
                     Box(modifier = Modifier.align(Alignment.CenterEnd)) {
                         GlassTextButton(
-                            text = "Listo",
+                            text = tr("Listo"),
                             onClick = viewModel::toReview,
                         )
                     }
@@ -451,7 +453,7 @@ private fun ScanCameraScreen(
             }
             Spacer(Modifier.height(10.dp))
             Text(
-                text = "Coloca el documento sobre una superficie oscura.",
+                text = tr("Coloca el documento sobre una superficie oscura."),
                 style = MaterialTheme.typography.labelSmall,
                 color = Color.White.copy(alpha = 0.62f),
                 textAlign = TextAlign.Center,
@@ -597,7 +599,7 @@ private fun ScanThumbnail(
     ) {
         AsyncImage(
             model = page.previewFile,
-            contentDescription = "Última página escaneada",
+            contentDescription = tr("Última página escaneada"),
             contentScale = ContentScale.Crop,
             modifier = Modifier.fillMaxSize(),
         )
@@ -655,26 +657,26 @@ private fun ScanReviewScreen(
         ) {
             AppIconButton(
                 icon = Icons.AutoMirrored.Rounded.ArrowBack,
-                contentDescription = "Añadir otra página",
+                contentDescription = tr("Añadir otra página"),
                 onClick = onAddPage,
                 container = MaterialTheme.colorScheme.surfaceVariant,
             )
             Spacer(Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "Revisar escaneo",
+                    text = tr("Revisar escaneo"),
                     style = MaterialTheme.typography.titleLarge,
                     color = MaterialTheme.colorScheme.onBackground,
                 )
                 Text(
-                    text = if (pages.size == 1) "1 página" else "${pages.size} páginas",
+                    text = tr(if (pages.size == 1) "1 página" else "%d páginas", pages.size),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
             AppIconButton(
                 icon = Icons.Rounded.Close,
-                contentDescription = "Descartar escaneo",
+                contentDescription = tr("Descartar escaneo"),
                 onClick = { showDiscard = true },
                 container = MaterialTheme.colorScheme.surfaceVariant,
             )
@@ -688,7 +690,7 @@ private fun ScanReviewScreen(
             Spacer(Modifier.height(14.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    text = "Filtro",
+                    text = tr("Filtro"),
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.onBackground,
                 )
@@ -701,7 +703,7 @@ private fun ScanReviewScreen(
                     )
                     Spacer(Modifier.width(6.dp))
                     Text(
-                        text = "Aplicando…",
+                        text = tr("Aplicando."),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -716,7 +718,7 @@ private fun ScanReviewScreen(
             ) {
                 ScanFilter.entries.forEach { filter ->
                     FilterPill(
-                        label = filter.label,
+                        label = tr(filter.label),
                         selected = state.filter == filter,
                         onClick = { onFilter(filter) },
                     )
@@ -724,7 +726,7 @@ private fun ScanReviewScreen(
             }
             Spacer(Modifier.height(6.dp))
             Text(
-                text = "Vista previa del filtro. Se aplica a todas las páginas al guardar.",
+                text = tr("Vista previa del filtro. Se aplica a todas las páginas al guardar."),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -767,13 +769,13 @@ private fun ScanReviewScreen(
         ) {
             Column {
                 PrimaryButton(
-                    text = "Guardar PDF",
+                    text = tr("Guardar PDF"),
                     onClick = onSavePdf,
                     enabled = pages.isNotEmpty() && !saving,
                 )
                 Spacer(Modifier.height(8.dp))
                 SecondaryButton(
-                    text = "Guardar fotos",
+                    text = tr("Guardar fotos"),
                     onClick = onSavePhotos,
                     enabled = pages.isNotEmpty() && !saving,
                 )
@@ -800,19 +802,19 @@ private fun ScanReviewScreen(
     if (showDiscard) {
         AlertDialog(
             onDismissRequest = { showDiscard = false },
-            title = { Text("¿Descartar este escaneo?") },
-            text = { Text("Se eliminarán las páginas que escaneaste.") },
+            title = { Text(tr("¿Descartar este escaneo?")) },
+            text = { Text(tr("Se eliminarán las páginas que escaneaste.")) },
             confirmButton = {
                 TextButton(onClick = {
                     showDiscard = false
                     onExit()
                 }) {
-                    Text("Descartar")
+                    Text(tr("Descartar"))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showDiscard = false }) {
-                    Text("Cancelar")
+                    Text(tr("Cancelar"))
                 }
             },
             shape = RoundedCornerShape(24.dp),
@@ -878,7 +880,7 @@ private fun AddPageCard(onClick: () -> Unit) {
             )
             Spacer(Modifier.width(10.dp))
             Text(
-                text = "Añadir página",
+                text = tr("Añadir página"),
                 style = MaterialTheme.typography.titleMedium.copy(fontSize = 14.sp),
                 color = MaterialTheme.colorScheme.onSurface,
             )
@@ -903,7 +905,7 @@ private fun ScanPageCard(
     ) {
         AsyncImage(
             model = previewFile,
-            contentDescription = "Página $index",
+            contentDescription = tr("Página %d", index),
             contentScale = ContentScale.Fit,
             modifier = Modifier
                 .fillMaxWidth()
@@ -926,7 +928,7 @@ private fun ScanPageCard(
         }
         AppIconButton(
             icon = Icons.Rounded.Close,
-            contentDescription = "Eliminar página $index",
+            contentDescription = tr("Eliminar página %d", index),
             onClick = onRemove,
             container = Color.Black.copy(alpha = 0.55f),
             tint = Color.White,
@@ -984,7 +986,7 @@ private fun PagePreviewOverlay(
     ) {
         AsyncImage(
             model = file,
-            contentDescription = "Página $index de $total",
+            contentDescription = tr("Página %d de %d", index, total),
             contentScale = ContentScale.Fit,
             modifier = Modifier
                 .fillMaxSize()
@@ -1047,7 +1049,7 @@ private fun PagePreviewOverlay(
         ) {
             AppIconButton(
                 icon = Icons.Rounded.Close,
-                contentDescription = "Cerrar vista previa",
+                contentDescription = tr("Cerrar vista previa"),
                 onClick = onDismiss,
                 container = Color.White.copy(alpha = 0.10f),
                 tint = Color.White,
@@ -1055,12 +1057,12 @@ private fun PagePreviewOverlay(
             Spacer(Modifier.weight(1f))
             Column(horizontalAlignment = Alignment.End) {
                 Text(
-                    text = "Página $index de $total",
+                    text = tr("Página %d de %d", index, total),
                     style = MaterialTheme.typography.labelLarge,
                     color = Color.White,
                 )
                 Text(
-                    text = filter.label,
+                    text = tr(filter.label),
                     style = MaterialTheme.typography.labelSmall,
                     color = Color.White.copy(alpha = 0.65f),
                 )
@@ -1068,9 +1070,9 @@ private fun PagePreviewOverlay(
         }
         Text(
             text = if (scale > 1.01f) {
-                "Toca para restablecer"
+                tr("Toca para restablecer")
             } else {
-                "Pellizca o toca dos veces para acercar"
+                tr("Pellizca o toca dos veces para acercar")
             },
             style = MaterialTheme.typography.labelMedium,
             color = Color.White.copy(alpha = 0.7f),

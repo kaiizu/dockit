@@ -43,6 +43,7 @@ import android.net.Uri
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.dockit.app.ui.text.tr
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.dockit.app.core.formatBytes
@@ -119,7 +120,10 @@ fun PdfFileRow(
     val meta = buildString {
         if (index != null) append("${index + 1} · ")
         append(formatBytes(sizeBytes))
-        if (pages > 0) append(" · $pages páginas")
+        if (pages > 0) {
+            append(" · ")
+            append(tr(if (pages == 1) "1 página" else "%d páginas", pages))
+        }
     }
     FileRow(
         name = name,
@@ -127,13 +131,13 @@ fun PdfFileRow(
         modifier = modifier,
         controls = {
             if (onMoveUp != null) {
-                RowIconButton(Icons.Rounded.KeyboardArrowUp, "Mover arriba", canMoveUp, onMoveUp)
+                RowIconButton(Icons.Rounded.KeyboardArrowUp, tr("Mover arriba"), canMoveUp, onMoveUp)
             }
             if (onMoveDown != null) {
-                RowIconButton(Icons.Rounded.KeyboardArrowDown, "Mover abajo", canMoveDown, onMoveDown)
+                RowIconButton(Icons.Rounded.KeyboardArrowDown, tr("Mover abajo"), canMoveDown, onMoveDown)
             }
             if (onRemove != null) {
-                RowIconButton(Icons.Rounded.Close, "Quitar", true, onRemove, tint = MaterialTheme.colorScheme.error.copy(alpha = 0.85f))
+                RowIconButton(Icons.Rounded.Close, tr("Quitar"), true, onRemove, tint = MaterialTheme.colorScheme.error.copy(alpha = 0.85f))
             }
         },
     )
@@ -151,8 +155,8 @@ fun PhotoFileRow(
     modifier: Modifier = Modifier,
 ) {
     FileRow(
-        name = "Foto ${index + 1}",
-        meta = "Se ajustará a una página",
+        name = tr("Foto %d", index + 1),
+        meta = tr("Se ajustará a una página"),
         modifier = modifier,
         thumbnail = {
             Box(
@@ -170,16 +174,16 @@ fun PhotoFileRow(
                 )
                 AsyncImage(
                     model = uri,
-                    contentDescription = "Foto ${index + 1}",
+                    contentDescription = tr("Foto %d", index + 1),
                     contentScale = ContentScale.Crop,
                     modifier = Modifier.fillMaxSize(),
                 )
             }
         },
         controls = {
-            RowIconButton(Icons.Rounded.KeyboardArrowUp, "Mover arriba", canMoveUp, onMoveUp)
-            RowIconButton(Icons.Rounded.KeyboardArrowDown, "Mover abajo", canMoveDown, onMoveDown)
-            RowIconButton(Icons.Rounded.Close, "Quitar", true, onRemove, tint = MaterialTheme.colorScheme.error.copy(alpha = 0.85f))
+            RowIconButton(Icons.Rounded.KeyboardArrowUp, tr("Mover arriba"), canMoveUp, onMoveUp)
+            RowIconButton(Icons.Rounded.KeyboardArrowDown, tr("Mover abajo"), canMoveDown, onMoveDown)
+            RowIconButton(Icons.Rounded.Close, tr("Quitar"), true, onRemove, tint = MaterialTheme.colorScheme.error.copy(alpha = 0.85f))
         },
     )
 }
@@ -200,7 +204,7 @@ fun SimpleFileRow(
         icon = icon,
         accent = accent,
         controls = {
-            RowIconButton(Icons.Rounded.Close, "Quitar", true, onRemove, tint = MaterialTheme.colorScheme.error.copy(alpha = 0.85f))
+            RowIconButton(Icons.Rounded.Close, tr("Quitar"), true, onRemove, tint = MaterialTheme.colorScheme.error.copy(alpha = 0.85f))
         },
     )
 }
@@ -237,7 +241,7 @@ fun RecentRow(
                 )
                 Spacer(Modifier.height(3.dp))
                 Text(
-                    text = "${ToolKind.labelFor(recent.tool)} · ${formatRelativeTime(recent.timestamp)}",
+                    text = tr(ToolKind.labelFor(recent.tool)) + " · " + formatRelativeTime(recent.timestamp),
                     style = MaterialTheme.typography.labelMedium.copy(fontSize = 12.sp),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
@@ -245,7 +249,7 @@ fun RecentRow(
             }
             AppIconButton(
                 icon = Icons.Rounded.Share,
-                contentDescription = "Compartir ${recent.name}",
+                contentDescription = tr("Compartir %s", recent.name),
                 onClick = onShare,
                 container = Color.Transparent,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,

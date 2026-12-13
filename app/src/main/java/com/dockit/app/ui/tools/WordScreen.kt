@@ -21,6 +21,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.dockit.app.ui.text.tr
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.dockit.app.core.formatBytes
@@ -59,8 +60,8 @@ fun WordScreen(onBack: () -> Unit) {
     } else {
         Box(modifier = Modifier.fillMaxSize()) {
             ToolScreen(
-                title = "Word a PDF",
-                subtitle = "Convierte tu documento de Word a PDF sin internet.",
+                title = tr("Word a PDF"),
+                subtitle = tr("Convierte tu documento de Word a PDF sin internet."),
                 onBack = onBack,
                 backEnabled = !operation.working,
                 error = operation.error ?: pickError,
@@ -70,10 +71,10 @@ fun WordScreen(onBack: () -> Unit) {
                 },
                 bottomBar = {
                     ToolBottomBar(
-                        hint = if (doc == null) "Elige un documento de Word." else null,
+                        hint = if (doc == null) tr("Elige un documento de Word.") else null,
                     ) {
                         PrimaryButton(
-                            text = "Convertir a PDF",
+                            text = tr("Convertir a PDF"),
                             onClick = viewModel::convert,
                             enabled = doc != null && !inspecting && !operation.working,
                         )
@@ -82,8 +83,8 @@ fun WordScreen(onBack: () -> Unit) {
             ) {
                 if (doc == null) {
                     PickerCard(
-                        title = "Elegir un documento de Word",
-                        subtitle = "Solo documentos .docx. Los .doc antiguos no funcionan.",
+                        title = tr("Elegir un documento de Word"),
+                        subtitle = tr("Solo documentos .docx. Los .doc antiguos no funcionan."),
                         icon = Icons.Rounded.Description,
                         accent = ToolBlue,
                         onClick = { picker.launch(arrayOf(DOCX_MIME, "application/zip", "application/octet-stream")) },
@@ -108,7 +109,7 @@ fun WordScreen(onBack: () -> Unit) {
                         )
                         Spacer(Modifier.width(9.dp))
                         Text(
-                            text = "Revisando el documento…",
+                            text = tr("Revisando el documento."),
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -117,7 +118,7 @@ fun WordScreen(onBack: () -> Unit) {
 
                 Spacer(Modifier.height(16.dp))
                 InfoNote(
-                    text = "Las tablas y las imágenes pueden verse mal o no aparecer en el PDF.",
+                    text = tr("Las tablas y las imágenes pueden verse mal o no aparecer en el PDF."),
                     icon = Icons.Rounded.Info,
                 )
             }

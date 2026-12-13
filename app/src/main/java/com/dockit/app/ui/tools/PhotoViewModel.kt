@@ -8,6 +8,7 @@ import com.dockit.app.core.displayName
 import com.dockit.app.core.timestampName
 import com.dockit.app.data.PhotoItem
 import com.dockit.app.data.ToolKind
+import com.dockit.app.ui.text.AppStrings
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -29,9 +30,10 @@ class PhotoViewModel(application: Application) : BaseToolViewModel(application) 
             val names = withContext(Dispatchers.IO) {
                 uris.mapIndexed { index, uri ->
                     val name = if (fromCamera) {
-                        "Foto ${_photos.value.size + index + 1}"
+                        tr("Foto %d", _photos.value.size + index + 1)
                     } else {
-                        getApplication<Application>().displayName(uri) ?: "Foto ${_photos.value.size + index + 1}.jpg"
+                        getApplication<Application>().displayName(uri)
+                            ?: tr("Foto %d", _photos.value.size + index + 1) + ".jpg"
                     }
                     PhotoItem(uri, name)
                 }
@@ -43,7 +45,7 @@ class PhotoViewModel(application: Application) : BaseToolViewModel(application) 
     }
 
     fun addCameraPhoto(uri: Uri) {
-        _photos.update { it + PhotoItem(uri, "Foto ${it.size + 1}") }
+        _photos.update { it + PhotoItem(uri, tr("Foto %d", it.size + 1)) }
     }
 
     fun remove(item: PhotoItem) {
@@ -60,12 +62,13 @@ class PhotoViewModel(application: Application) : BaseToolViewModel(application) 
     fun create() {
         val items = _photos.value
         if (items.isEmpty()) return
-        val name = timestampName("DocKit_fotos", "pdf")
-        startOperation("Creando tu PDF…") { progress ->
+        val prefix = if (AppStrings.isEnglish(getApplication())) "DocKit_photos" else "DocKit_fotos"
+        val name = timestampName(prefix, "pdf")
+        startOperation(tr("Creando tu PDF.")) { progress ->
             PhotoPdfBuilder(getApplication(), container.temp, container.files).create(
                 uris = items.map { it.uri },
                 outputName = name,
-            ) { p -> progress(p, "Añadiendo fotos…") }
+            ) { p -> progress(p, tr("Añadiendo fotos.")) }
         }
     }
 }

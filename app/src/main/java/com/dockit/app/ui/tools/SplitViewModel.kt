@@ -8,10 +8,12 @@ import com.dockit.app.core.PdfInspector
 import com.dockit.app.core.PdfSplitter
 import com.dockit.app.core.ToolException
 import com.dockit.app.core.baseName
+import com.dockit.app.data.LocalizedText
 import com.dockit.app.data.PdfItem
 import com.dockit.app.data.SplitPart
 import com.dockit.app.data.ToolKind
 import com.dockit.app.data.ToolResult
+import com.dockit.app.ui.text.AppStrings
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -61,7 +63,10 @@ class SplitViewModel(application: Application) : BaseToolViewModel(application) 
                     PdfInspector.inspect(getApplication(), uri, container.temp)
                 }
                 if (item.error != null) {
-                    _state.value = SplitUiState(inspecting = false, pickError = item.error)
+                    _state.value = SplitUiState(
+                        inspecting = false,
+                        pickError = AppStrings.translate(getApplication(), item.error),
+                    )
                 } else {
                     _state.value = validate(initialState(item))
                 }
@@ -119,29 +124,30 @@ class SplitViewModel(application: Application) : BaseToolViewModel(application) 
 
         val groups: List<SplitPart>
         val zipLabel: String
-        val detail: String
+        val detail: LocalizedText
 
+        val english = AppStrings.isEnglish(getApplication())
         if (current.everyPage) {
             val width = pdf.pages.toString().length.coerceAtLeast(2)
             groups = (1..pdf.pages).map { page ->
                 SplitPart(
-                    label = "pagina_${page.toString().padStart(width, '0')}",
+                    label = (if (english) "page_" else "pagina_") +
+                        page.toString().padStart(width, '0'),
                     pages = listOf(page),
                 )
             }
-            zipLabel = "paginas"
-            detail = if (pdf.pages == 1) {
-                "1 página"
-            } else {
-                "${pdf.pages} páginas · PDF individuales"
-            }
+            zipLabel = if (english) "pages" else "paginas"
+            detail = LocalizedText(
+                if (pdf.pages == 1) "1 página · PDF individuales" else "%d páginas · PDF individuales",
+                listOf(pdf.pages),
+            )
         } else {
             val parsed = mutableListOf<SplitPart>()
             current.partInputs.forEachIndexed { index, raw ->
                 try {
                     parsed.add(
                         SplitPart(
-                            label = "parte_${index + 1}",
+                            label = (if (english) "part_" else "parte_") + (index + 1),
                             pages = PageRanges.parse(raw, pdf.pages),
                         )
                     )
@@ -152,17 +158,23 @@ class SplitViewModel(application: Application) : BaseToolViewModel(application) 
             }
             if (parsed.isEmpty()) return
             groups = parsed
-            zipLabel = "partes"
+            zipLabel = if (english) "parts" else "partes"
             detail = if (parsed.size == 1) {
                 val pages = parsed.first().pages
-                "Páginas ${PageRanges.formatPreview(pages)} · ${pages.size} páginas"
+                LocalizedText(
+                    "Páginas %s · %d páginas",
+                    listOf(PageRanges.formatPreview(pages), pages.size),
+                )
             } else {
                 val totalPages = parsed.sumOf { it.pages.size }
-                "${parsed.size} partes · $totalPages páginas"
+                LocalizedText(
+                    "%d partes · %d páginas",
+                    listOf(parsed.size, totalPages),
+                )
             }
         }
 
-        startOperation("Separando el PDF…") { progress ->
+        startOperation(tr("Separando el PDF.")) { progress ->
             val outcome = PdfSplitter(container.temp, container.files).split(
                 uri = pdf.uri,
                 baseName = baseName(pdf.name),
@@ -170,9 +182,9 @@ class SplitViewModel(application: Application) : BaseToolViewModel(application) 
                 zipLabel = zipLabel,
             ) { p ->
                 val label = if (current.everyPage) {
-                    "Creando un PDF por página…"
+                    tr("Creando un PDF por página.")
                 } else {
-                    "Creando las partes…"
+                    tr("Creando las partes.")
                 }
                 progress(p, label)
             }
@@ -219,7 +231,7 @@ class SplitViewModel(application: Application) : BaseToolViewModel(application) 
 
         state.partInputs.forEachIndexed { index, raw ->
             if (raw.isBlank()) {
-                errors[index] = "Escribe al menos una página."
+                errors[index] = tr("Escribe al menos una página.")
                 return@forEachIndexed
             }
             try {
@@ -227,7 +239,11 @@ class SplitViewModel(application: Application) : BaseToolViewModel(application) 
                 counts[index] = pages.size
                 pages.forEach { pageCounts[it]++ }
             } catch (t: ToolException) {
-                errors[index] = t.message
+                errors[index] = AppStrings.format(
+                    getApplication(),
+                    t.spanish,
+                    *t.args.toTypedArray(),
+                )
             }
         }
 
@@ -245,12 +261,16 @@ class SplitViewModel(application: Application) : BaseToolViewModel(application) 
         val duplicateError = when {
             duplicates.isEmpty() -> null
             duplicates.size == 1 -> {
-                "La página ${duplicates.first()} aparece en más de una parte. " +
-                    "Cada página puede estar en una sola parte."
+                tr(
+                    "La página %d aparece en más de una parte. Cada página puede estar en una sola parte.",
+                    duplicates.first(),
+                )
             }
             else -> {
-                "Las páginas ${PageRanges.formatPreview(duplicates)} aparecen en más de una parte. " +
-                    "Cada página puede estar en una sola parte."
+                tr(
+                    "Las páginas %s aparecen en más de una parte. Cada página puede estar en una sola parte.",
+                    PageRanges.formatPreview(duplicates),
+                )
             }
         }
 

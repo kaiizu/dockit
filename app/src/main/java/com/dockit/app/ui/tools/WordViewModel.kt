@@ -8,6 +8,7 @@ import com.dockit.app.core.WordToPdfConverter
 import com.dockit.app.core.baseName
 import com.dockit.app.data.ToolKind
 import com.dockit.app.data.WordItem
+import com.dockit.app.ui.text.AppStrings
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -44,7 +45,9 @@ class WordViewModel(application: Application) : BaseToolViewModel(application) {
                     _doc.value = item
                 } else {
                     _doc.value = null
-                    _pickError.value = item.error ?: "No pudimos leer ese Word."
+                    _pickError.value = item.error?.let {
+                        AppStrings.translate(getApplication(), it)
+                    } ?: tr("No pudimos leer ese Word.")
                 }
             } finally {
                 _inspecting.value = false
@@ -59,11 +62,11 @@ class WordViewModel(application: Application) : BaseToolViewModel(application) {
     fun convert() {
         val item = _doc.value ?: return
         val name = baseName(item.name) + ".pdf"
-        startOperation("Convirtiendo tu Word…") { progress ->
+        startOperation(tr("Convirtiendo tu Word.")) { progress ->
             WordToPdfConverter(container.temp, container.files).convert(
                 uri = item.uri,
                 outputName = name,
-            ) { p -> progress(p, "Convirtiendo tu Word…") }
+            ) { p -> progress(p, tr("Convirtiendo tu Word.")) }
         }
     }
 

@@ -12,8 +12,10 @@ import com.dockit.app.core.scan.ScanFilter
 import com.dockit.app.core.scan.ScanPage
 import com.dockit.app.core.scan.ScanProcessor
 import com.dockit.app.core.timestampName
+import com.dockit.app.data.LocalizedText
 import com.dockit.app.data.ToolKind
 import com.dockit.app.data.ToolResult
+import com.dockit.app.ui.text.AppStrings
 import com.dockit.app.ui.tools.BaseToolViewModel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -174,7 +176,12 @@ class ScanViewModel(application: Application) : BaseToolViewModel(application) {
     }
 
     fun onCaptureError(message: String) {
-        _state.update { it.copy(capturing = false, error = message) }
+        _state.update {
+            it.copy(
+                capturing = false,
+                error = AppStrings.translate(getApplication(), message),
+            )
+        }
     }
 
     fun onCaptured(bitmap: Bitmap, quad: Quad?) {
@@ -184,7 +191,7 @@ class ScanViewModel(application: Application) : BaseToolViewModel(application) {
         }
         if (_state.value.pages.size >= MAX_PAGES) {
             bitmap.recycle()
-            onCaptureError("Puedes escanear hasta $MAX_PAGES páginas por documento.")
+            onCaptureError(tr("Puedes escanear hasta %d páginas por documento.", MAX_PAGES))
             return
         }
         val width = bitmap.width
@@ -225,7 +232,15 @@ class ScanViewModel(application: Application) : BaseToolViewModel(application) {
             } catch (t: Throwable) {
                 file?.delete()
                 _state.update {
-                    it.copy(capturing = false, error = com.dockit.app.core.friendlyError(t))
+                    val message = com.dockit.app.core.friendlyError(t)
+                    it.copy(
+                        capturing = false,
+                        error = AppStrings.format(
+                            getApplication(),
+                            message.spanish,
+                            *message.args.toTypedArray(),
+                        ),
+                    )
                 }
             } finally {
                 bitmap.recycle()
@@ -283,13 +298,13 @@ class ScanViewModel(application: Application) : BaseToolViewModel(application) {
         if (_state.value.processing) return
         if (!pending.quad.isValidCrop()) {
             _state.update {
-                it.copy(error = "Mueve las esquinas hasta que el documento quede bien marcado.")
+                it.copy(error = tr("Mueve las esquinas hasta que el documento quede bien marcado."))
             }
             return
         }
         if (_state.value.pages.size >= MAX_PAGES) {
             _state.update {
-                it.copy(error = "Puedes escanear hasta $MAX_PAGES páginas por documento.")
+                it.copy(error = tr("Puedes escanear hasta %d páginas por documento.", MAX_PAGES))
             }
             return
         }
@@ -343,7 +358,15 @@ class ScanViewModel(application: Application) : BaseToolViewModel(application) {
                 }
             } catch (t: Throwable) {
                 _state.update {
-                    it.copy(processing = false, error = com.dockit.app.core.friendlyError(t))
+                    val message = com.dockit.app.core.friendlyError(t)
+                    it.copy(
+                        processing = false,
+                        error = AppStrings.format(
+                            getApplication(),
+                            message.spanish,
+                            *message.args.toTypedArray(),
+                        ),
+                    )
                 }
             }
         }
@@ -393,13 +416,19 @@ class ScanViewModel(application: Application) : BaseToolViewModel(application) {
         previewGeneration += 1
         _state.update { it.copy(filtering = false) }
         val filter = _state.value.filter
-        startOperation("Creando el PDF…") { progress ->
+        startOperation(tr("Creando el PDF.")) { progress ->
             val file = exporter.savePdf(
                 pages = pages,
                 filter = filter,
-                outputName = timestampName("DocKit_escaneo", "pdf"),
-            ) { p -> progress(p, "Creando el PDF…") }
-            ToolResult(file, if (pages.size == 1) "1 página · PDF" else "${pages.size} páginas · PDF")
+                outputName = timestampName(if (AppStrings.isEnglish(getApplication())) "DocKit_scan" else "DocKit_escaneo", "pdf"),
+            ) { p -> progress(p, tr("Creando el PDF.")) }
+            ToolResult(
+                file,
+                LocalizedText(
+                    if (pages.size == 1) "1 página · PDF" else "%d páginas · PDF",
+                    listOf(pages.size),
+                ),
+            )
         }
     }
 
@@ -410,13 +439,19 @@ class ScanViewModel(application: Application) : BaseToolViewModel(application) {
         previewGeneration += 1
         _state.update { it.copy(filtering = false) }
         val filter = _state.value.filter
-        startOperation("Guardando las fotos…") { progress ->
+        startOperation(tr("Guardando las fotos.")) { progress ->
             val file = exporter.savePhotos(
                 pages = pages,
                 filter = filter,
-                outputBaseName = timestampName("DocKit_escaneo", "jpg"),
-            ) { p -> progress(p, "Guardando las fotos…") }
-            ToolResult(file, if (pages.size == 1) "1 foto" else "${pages.size} fotos")
+                outputBaseName = timestampName(if (AppStrings.isEnglish(getApplication())) "DocKit_scan" else "DocKit_escaneo", "jpg"),
+            ) { p -> progress(p, tr("Guardando las fotos.")) }
+            ToolResult(
+                file,
+                LocalizedText(
+                    if (pages.size == 1) "1 foto" else "%d fotos",
+                    listOf(pages.size),
+                ),
+            )
         }
     }
 

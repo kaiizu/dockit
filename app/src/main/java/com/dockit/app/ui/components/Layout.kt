@@ -36,6 +36,7 @@ import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.dockit.app.ui.text.tr
 import com.dockit.app.ui.theme.EaseOut
 import com.dockit.app.ui.theme.LocalReducedMotion
 
@@ -87,7 +88,7 @@ fun ToolScreen(
             ) {
                 AppIconButton(
                     icon = Icons.Rounded.ArrowBack,
-                    contentDescription = "Volver",
+                    contentDescription = tr("Volver"),
                     onClick = onBack,
                     container = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.8f),
                     enabled = backEnabled,

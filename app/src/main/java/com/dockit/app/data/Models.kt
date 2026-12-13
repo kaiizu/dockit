@@ -10,9 +10,14 @@ data class SavedFile(
     val location: String,
 )
 
+data class LocalizedText(
+    val spanish: String,
+    val args: List<Any> = emptyList(),
+)
+
 data class ToolResult(
     val file: SavedFile,
-    val detail: String? = null,
+    val detail: LocalizedText? = null,
 )
 
 data class RecentFile(

@@ -9,6 +9,7 @@ import com.dockit.app.core.baseName
 import com.dockit.app.data.CompressMode
 import com.dockit.app.data.PdfItem
 import com.dockit.app.data.ToolKind
+import com.dockit.app.ui.text.AppStrings
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -42,7 +43,12 @@ class CompressViewModel(application: Application) : BaseToolViewModel(applicatio
                     PdfInspector.inspect(getApplication(), uri, container.temp)
                 }
                 if (item.error != null) {
-                    _state.update { it.copy(pdf = null, pickError = item.error) }
+                    _state.update {
+                        it.copy(
+                            pdf = null,
+                            pickError = AppStrings.translate(getApplication(), item.error),
+                        )
+                    }
                 } else {
                     _state.update { it.copy(pdf = item) }
                 }
@@ -63,14 +69,19 @@ class CompressViewModel(application: Application) : BaseToolViewModel(applicatio
     fun compress() {
         val current = _state.value
         val pdf = current.pdf ?: return
-        val name = baseName(pdf.name) + "_comprimido.pdf"
-        startOperation("Comprimiendo PDF…") { progress ->
+        val suffix = if (AppStrings.isEnglish(getApplication())) "_compressed.pdf" else "_comprimido.pdf"
+        val name = baseName(pdf.name) + suffix
+        startOperation(tr("Comprimiendo PDF.")) { progress ->
             PdfCompressor(container.temp, container.files).compress(
                 uri = pdf.uri,
                 mode = current.mode,
                 outputName = name,
             ) { p ->
-                val label = if (current.mode == CompressMode.Maximum) "Optimizando páginas…" else "Reduciendo imágenes…"
+                val label = if (current.mode == CompressMode.Maximum) {
+                    tr("Optimizando páginas.")
+                } else {
+                    tr("Reduciendo imágenes.")
+                }
                 progress(p, label)
             }
         }

@@ -33,6 +33,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.dockit.app.ui.text.tr
 import com.dockit.app.data.OperationState
 import com.dockit.app.ui.theme.EaseOut
 import com.dockit.app.ui.theme.LocalReducedMotion
@@ -83,14 +84,14 @@ fun OperationOverlay(state: OperationState) {
                     ProgressCircle(state)
                     Spacer(Modifier.height(20.dp))
                     Text(
-                        text = state.status.ifBlank { "Trabajando…" },
+                        text = state.status.ifBlank { tr("Trabajando.") },
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onSurface,
                         textAlign = TextAlign.Center,
                     )
                     Spacer(Modifier.height(7.dp))
                     Text(
-                        text = "Puede tardar si son muchos archivos o son grandes.",
+                        text = tr("Puede tardar si son muchos archivos o son grandes."),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center,

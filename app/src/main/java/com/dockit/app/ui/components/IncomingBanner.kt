@@ -21,6 +21,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
+import com.dockit.app.ui.text.tr
 import androidx.compose.ui.unit.sp
 
 @Composable
@@ -48,12 +49,16 @@ fun IncomingBanner(count: Int, onClick: () -> Unit, modifier: Modifier = Modifie
             Spacer(Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "Recibidos",
+                    text = tr("Recibidos"),
                     style = MaterialTheme.typography.titleMedium.copy(fontSize = 16.sp),
                     color = MaterialTheme.colorScheme.onSecondaryContainer,
                 )
                 Text(
-                    text = if (count == 1) "1 archivo esperando una acción" else "$count archivos esperando una acción",
+                    text = if (count == 1) {
+                        tr("1 archivo esperando una acción")
+                    } else {
+                        tr("%d archivos esperando una acción", count)
+                    },
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.74f),
                 )

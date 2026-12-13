@@ -6,9 +6,11 @@ import androidx.lifecycle.viewModelScope
 import com.dockit.app.core.PdfInspector
 import com.dockit.app.core.PdfMerger
 import com.dockit.app.core.baseName
+import com.dockit.app.data.LocalizedText
 import com.dockit.app.data.PdfItem
 import com.dockit.app.data.ToolKind
 import com.dockit.app.data.ToolResult
+import com.dockit.app.ui.text.AppStrings
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -50,7 +52,9 @@ class MergeViewModel(application: Application) : BaseToolViewModel(application) 
                 _files.update { current ->
                     current + inspected.filter { it.error == null && current.none { c -> c.uri == it.uri } }
                 }
-                if (firstError != null) _pickError.value = firstError
+                if (firstError != null) {
+                    _pickError.value = AppStrings.translate(getApplication(), firstError)
+                }
             } finally {
                 _inspecting.value = false
             }
@@ -72,13 +76,20 @@ class MergeViewModel(application: Application) : BaseToolViewModel(application) 
         val items = _files.value
         if (items.size < 2) return
         val totalPages = items.sumOf { it.pages }
-        val name = baseName(items.first().name) + "_unido.pdf"
-        startOperation("Uniendo PDFs…") { progress ->
+        val suffix = if (AppStrings.isEnglish(getApplication())) "_merged.pdf" else "_unido.pdf"
+        val name = baseName(items.first().name) + suffix
+        startOperation(tr("Uniendo PDFs.")) { progress ->
             val file = PdfMerger(container.temp, container.files).merge(
                 uris = items.map { it.uri },
                 outputName = name,
-            ) { p -> progress(p, "Uniendo PDFs…") }
-            ToolResult(file, "${items.size} archivos · $totalPages páginas")
+            ) { p -> progress(p, tr("Uniendo PDFs.")) }
+            ToolResult(
+                file,
+                LocalizedText(
+                    "%d archivos · %d páginas",
+                    listOf(items.size, totalPages),
+                ),
+            )
         }
     }
 

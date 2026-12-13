@@ -32,6 +32,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import com.dockit.app.ui.text.AppStrings
+import com.dockit.app.ui.text.tr
 import androidx.core.content.FileProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -92,9 +94,17 @@ fun PhotoScreen(onBack: () -> Unit) {
             cameraUri = uri
             camera.launch(uri)
         } catch (_: ActivityNotFoundException) {
-            Toast.makeText(context, "No encontramos una app de cámara.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(
+                context,
+                AppStrings.translate(context, "No encontramos una app de cámara."),
+                Toast.LENGTH_SHORT,
+            ).show()
         } catch (_: Throwable) {
-            Toast.makeText(context, "No pudimos abrir la cámara.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(
+                context,
+                AppStrings.translate(context, "No pudimos abrir la cámara."),
+                Toast.LENGTH_SHORT,
+            ).show()
         }
     }
 
@@ -109,21 +119,21 @@ fun PhotoScreen(onBack: () -> Unit) {
     } else {
         Box(modifier = Modifier.fillMaxSize()) {
             ToolScreen(
-                title = "Fotos a PDF",
-                subtitle = "Elige fotos o toma una nueva. Cada una será una página.",
+                title = tr("Fotos a PDF"),
+                subtitle = tr("Elige fotos o toma una nueva. Cada una será una página."),
                 onBack = onBack,
                 backEnabled = !operation.working,
                 error = operation.error,
                 onDismissError = viewModel::clearError,
                 bottomBar = {
                     ToolBottomBar(
-                        hint = if (photos.isEmpty()) "Elige al menos una foto." else null,
+                        hint = if (photos.isEmpty()) tr("Elige al menos una foto.") else null,
                     ) {
                         PrimaryButton(
                             text = when (photos.size) {
-                                0 -> "Crear PDF"
-                                1 -> "Crear PDF con 1 foto"
-                                else -> "Crear PDF con ${photos.size} fotos"
+                                0 -> tr("Crear PDF")
+                                1 -> tr("Crear PDF con 1 foto")
+                                else -> tr("Crear PDF con %d fotos", photos.size)
                             },
                             onClick = viewModel::create,
                             enabled = photos.isNotEmpty() && !operation.working,
@@ -133,8 +143,8 @@ fun PhotoScreen(onBack: () -> Unit) {
             ) {
                 if (photos.isEmpty()) {
                     PickerCard(
-                        title = "Añadir fotos",
-                        subtitle = "Elige de la galería. Hasta 50 a la vez.",
+                        title = tr("Añadir fotos"),
+                        subtitle = tr("Elige de la galería. Hasta 50 a la vez."),
                         icon = Icons.Rounded.PhotoLibrary,
                         accent = ToolAmber,
                         onClick = ::pickGallery,
@@ -142,17 +152,17 @@ fun PhotoScreen(onBack: () -> Unit) {
                     Spacer(Modifier.height(10.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         CompactButton(
-                            text = "Tomar foto",
+                            text = tr("Tomar foto"),
                             onClick = ::takePhoto,
                             icon = Icons.Rounded.PhotoCamera,
                         )
                     }
                 } else {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        SectionTitle("Tus fotos")
+                        SectionTitle(tr("Tus fotos"))
                         Spacer(Modifier.weight(1f))
                         Text(
-                            text = "${photos.size} en total",
+                            text = tr("%d en total", photos.size),
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -174,12 +184,12 @@ fun PhotoScreen(onBack: () -> Unit) {
                     Spacer(Modifier.height(12.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         CompactButton(
-                            text = "Elegir más",
+                            text = tr("Elegir más"),
                             onClick = ::pickGallery,
                             icon = Icons.Rounded.Add,
                         )
                         CompactButton(
-                            text = "Tomar foto",
+                            text = tr("Tomar foto"),
                             onClick = ::takePhoto,
                             icon = Icons.Rounded.PhotoCamera,
                         )
@@ -188,7 +198,7 @@ fun PhotoScreen(onBack: () -> Unit) {
 
                 Spacer(Modifier.height(16.dp))
                 InfoNote(
-                    text = "Cada foto será una página. Se ajustan solas y conservan su orientación.",
+                    text = tr("Cada foto será una página. Se ajustan solas y conservan su orientación."),
                     icon = Icons.Rounded.Info,
                 )
             }

@@ -1,6 +1,7 @@
 package com.dockit.app.core
 
 import android.net.Uri
+import com.dockit.app.data.LocalizedText
 import com.dockit.app.data.SavedFile
 import com.dockit.app.data.ToolResult
 import com.tom_roush.pdfbox.pdmodel.PDDocument
@@ -94,7 +95,10 @@ class WordToPdfConverter(
             val saved: SavedFile = store.save(outputName, "application/pdf") { out ->
                 output.inputStream().use { it.copyTo(out) }
             }
-            val detail = if (pageCount == 1) "1 página · formato básico" else "$pageCount páginas · formato básico"
+            val detail = LocalizedText(
+                if (pageCount == 1) "1 página · formato básico" else "%d páginas · formato básico",
+                listOf(pageCount),
+            )
             ToolResult(saved, detail)
         } finally {
             source.delete()

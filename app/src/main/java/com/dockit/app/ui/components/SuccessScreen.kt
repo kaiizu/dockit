@@ -60,6 +60,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.dockit.app.ui.text.AppStrings
+import com.dockit.app.ui.text.tr
 import androidx.compose.ui.unit.sp
 import com.dockit.app.DocKitApp
 import com.dockit.app.core.formatBytes
@@ -86,7 +88,11 @@ fun SuccessScreen(
                 val saved = store.export(result.file, destination)
                 Toast.makeText(
                     context,
-                    if (saved) "Archivo guardado" else "No se pudo guardar el archivo",
+                    if (saved) {
+                        AppStrings.translate(context, "Archivo guardado")
+                    } else {
+                        AppStrings.translate(context, "No se pudo guardar el archivo")
+                    },
                     Toast.LENGTH_SHORT,
                 ).show()
             }
@@ -112,14 +118,14 @@ fun SuccessScreen(
         AnimatedCheck()
         Spacer(Modifier.height(20.dp))
         Text(
-            text = "¡Listo!",
+            text = tr("¡Listo!"),
             style = MaterialTheme.typography.displayMedium,
             color = MaterialTheme.colorScheme.onBackground,
             textAlign = TextAlign.Center,
         )
         Spacer(Modifier.height(6.dp))
         Text(
-            text = "Tu documento está listo.",
+            text = tr("Tu documento está listo."),
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
@@ -157,26 +163,40 @@ fun SuccessScreen(
             }
         }
 
-        if (result.detail != null) {
+        result.detail?.let { detail ->
             Spacer(Modifier.height(12.dp))
-            DetailChip(result.detail)
+            DetailChip(
+                AppStrings.format(
+                    context,
+                    detail.spanish,
+                    *detail.args.toTypedArray(),
+                ),
+            )
         }
 
         val share = {
             if (!store.share(result.file)) {
-                Toast.makeText(context, "No hay una app para compartir.", Toast.LENGTH_SHORT).show()
+                Toast.makeText(
+                    context,
+                    AppStrings.translate(context, "No hay una app para compartir."),
+                    Toast.LENGTH_SHORT,
+                ).show()
             }
         }
         val open = {
             if (!store.open(result.file)) {
-                Toast.makeText(context, "No hay una app para abrir este archivo.", Toast.LENGTH_SHORT).show()
+                Toast.makeText(
+                    context,
+                    AppStrings.translate(context, "No hay una app para abrir este archivo."),
+                    Toast.LENGTH_SHORT,
+                ).show()
             }
         }
         val whatsapp = {
             if (!store.shareToWhatsApp(result.file)) {
                 Toast.makeText(
                     context,
-                    "WhatsApp no está instalado en este teléfono.",
+                    AppStrings.translate(context, "WhatsApp no está instalado en este teléfono."),
                     Toast.LENGTH_SHORT,
                 ).show()
             }
@@ -188,7 +208,7 @@ fun SuccessScreen(
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             SuccessAction(
-                label = "Abrir",
+                label = tr("Abrir"),
                 icon = Icons.Rounded.OpenInNew,
                 container = MaterialTheme.colorScheme.primary,
                 content = MaterialTheme.colorScheme.onPrimary,
@@ -212,7 +232,7 @@ fun SuccessScreen(
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             SuccessAction(
-                label = "Guardar en…",
+                label = tr("Guardar en…"),
                 icon = Icons.Rounded.FolderOpen,
                 container = MaterialTheme.colorScheme.surface,
                 content = MaterialTheme.colorScheme.onSurface,
@@ -221,7 +241,7 @@ fun SuccessScreen(
                 onClick = { exportPicker.launch(result.file.name) },
             )
             SuccessAction(
-                label = "Compartir",
+                label = tr("Compartir"),
                 icon = Icons.Rounded.Share,
                 container = MaterialTheme.colorScheme.surface,
                 content = MaterialTheme.colorScheme.onSurface,
@@ -231,7 +251,7 @@ fun SuccessScreen(
             )
         }
         Spacer(Modifier.height(14.dp))
-        TextLinkButton(text = "Volver al inicio", onClick = onDone)
+        TextLinkButton(text = tr("Volver al inicio"), onClick = onDone)
         Spacer(Modifier.height(24.dp))
     }
 }

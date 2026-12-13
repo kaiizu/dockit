@@ -40,6 +40,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.dockit.app.ui.text.tr
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import com.dockit.app.core.formatBytes
@@ -105,7 +106,7 @@ fun MergePdfRow(
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.DragIndicator,
-                        contentDescription = "Arrastrar para reordenar",
+                        contentDescription = tr("Arrastrar para reordenar"),
                         tint = MaterialTheme.colorScheme.onPrimaryContainer,
                         modifier = Modifier.size(21.dp),
                     )
@@ -127,7 +128,8 @@ fun MergePdfRow(
                     )
                     Spacer(Modifier.height(3.dp))
                     Text(
-                        text = "${index + 1} · ${formatBytes(sizeBytes)} · $pages páginas",
+                        text = "${index + 1} · ${formatBytes(sizeBytes)} · " +
+                            tr(if (pages == 1) "1 página" else "%d páginas", pages),
                         style = MaterialTheme.typography.labelMedium.copy(fontSize = 12.sp),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1,
@@ -136,7 +138,7 @@ fun MergePdfRow(
                 }
                 AppIconButton(
                     icon = Icons.Rounded.Close,
-                    contentDescription = "Quitar",
+                    contentDescription = tr("Quitar"),
                     onClick = onRemove,
                     container = MaterialTheme.colorScheme.errorContainer,
                     tint = MaterialTheme.colorScheme.error,
@@ -152,20 +154,20 @@ fun MergePdfRow(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "Mover",
+                    text = tr("Mover"),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Spacer(Modifier.width(8.dp))
                 ReorderChip(
-                    text = "Subir",
+                    text = tr("Subir"),
                     icon = Icons.Rounded.KeyboardArrowUp,
                     enabled = index > 0,
                     onClick = onMoveUp,
                 )
                 Spacer(Modifier.width(6.dp))
                 ReorderChip(
-                    text = "Bajar",
+                    text = tr("Bajar"),
                     icon = Icons.Rounded.KeyboardArrowDown,
                     enabled = index < total - 1,
                     onClick = onMoveDown,

@@ -75,6 +75,7 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import com.dockit.app.ui.text.tr
 import androidx.compose.ui.unit.sp
 import androidx.core.view.WindowCompat
 import coil.compose.AsyncImage
@@ -152,7 +153,7 @@ fun ScanAdjustScreen(
             ) {
                 AppIconButton(
                     icon = Icons.AutoMirrored.Rounded.ArrowBack,
-                    contentDescription = "Repetir captura",
+                    contentDescription = tr("Repetir captura"),
                     onClick = { showRetakeDialog = true },
                     container = Color.White.copy(alpha = 0.08f),
                     tint = AdjustText,
@@ -160,19 +161,19 @@ fun ScanAdjustScreen(
                 Spacer(Modifier.width(12.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Ajustar bordes",
+                        text = tr("Ajustar bordes"),
                         style = MaterialTheme.typography.titleLarge.copy(fontSize = 21.sp),
                         color = AdjustText,
                     )
                     Text(
-                        text = "Arrastra las esquinas hasta el borde del documento.",
+                        text = tr("Arrastra las esquinas hasta el borde del documento."),
                         style = MaterialTheme.typography.labelMedium,
                         color = AdjustMuted,
                     )
                 }
                 AppIconButton(
                     icon = Icons.Rounded.RestartAlt,
-                    contentDescription = "Reiniciar bordes",
+                    contentDescription = tr("Reiniciar bordes"),
                     onClick = onReset,
                     container = Color.White.copy(alpha = 0.08f),
                     tint = AdjustText,
@@ -197,7 +198,7 @@ fun ScanAdjustScreen(
                 ) {
                     AsyncImage(
                         model = pending.file,
-                        contentDescription = "Documento capturado",
+                        contentDescription = tr("Documento capturado"),
                         contentScale = ContentScale.FillBounds,
                         modifier = Modifier
                             .fillMaxSize()
@@ -220,7 +221,7 @@ fun ScanAdjustScreen(
             ) {
                 if (pending.detected == null) {
                     Text(
-                        text = "No se detectó el borde. Coloca las esquinas a mano.",
+                        text = tr("No se detectó el borde. Coloca las esquinas a mano."),
                         style = MaterialTheme.typography.labelMedium,
                         color = AdjustWarning,
                     )
@@ -228,14 +229,14 @@ fun ScanAdjustScreen(
                 }
                 if (!valid) {
                     Text(
-                        text = "Marca las cuatro esquinas sin cruzar los lados.",
+                        text = tr("Marca las cuatro esquinas sin cruzar los lados."),
                         style = MaterialTheme.typography.labelMedium,
                         color = AdjustError,
                     )
                     Spacer(Modifier.height(6.dp))
                 }
                 PrimaryButton(
-                    text = if (processing) "Preparando página…" else "Listo",
+                    text = if (processing) tr("Preparando página.") else tr("Listo"),
                     onClick = onConfirm,
                     enabled = valid && !processing,
                     icon = if (processing) null else Icons.Rounded.Check,
@@ -247,13 +248,13 @@ fun ScanAdjustScreen(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     TextLinkButton(
-                        text = "Reiniciar bordes",
+                        text = tr("Reiniciar bordes"),
                         onClick = onReset,
                         color = AdjustText,
                     )
                     Spacer(Modifier.width(4.dp))
                     TextLinkButton(
-                        text = "Repetir captura",
+                        text = tr("Repetir captura"),
                         onClick = { showRetakeDialog = true },
                         color = AdjustMuted,
                     )
@@ -278,7 +279,7 @@ fun ScanAdjustScreen(
                     CircularProgressIndicator(color = AdjustAccent, strokeWidth = 3.dp)
                     Spacer(Modifier.height(12.dp))
                     Text(
-                        text = "Preparando página…",
+                        text = tr("Preparando página."),
                         style = MaterialTheme.typography.labelLarge,
                         color = AdjustText,
                     )
@@ -290,8 +291,8 @@ fun ScanAdjustScreen(
     if (showRetakeDialog) {
         AlertDialog(
             onDismissRequest = { showRetakeDialog = false },
-            title = { Text("¿Repetir la captura?") },
-            text = { Text("Se perderán los ajustes de bordes de esta página.") },
+            title = { Text(tr("¿Repetir la captura?")) },
+            text = { Text(tr("Se perderán los ajustes de bordes de esta página.")) },
             confirmButton = {
                 TextButton(
                     onClick = {
@@ -299,12 +300,12 @@ fun ScanAdjustScreen(
                         onRetake()
                     },
                 ) {
-                    Text("Repetir")
+                    Text(tr("Repetir"))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showRetakeDialog = false }) {
-                    Text("Cancelar")
+                    Text(tr("Cancelar"))
                 }
             },
             shape = RoundedCornerShape(24.dp),
