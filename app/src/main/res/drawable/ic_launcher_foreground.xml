@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Sombra del documento, siguiendo la muesca de la esquina. -->
+    <group android:translateY="2.2">
+        <path
+            android:fillColor="#2E140C4A"
+            android:pathData="M40,24 H62 L78,40 V71 A13,13 0 0 1 65,84 H40 A6,6 0 0 1 34,78 V30 A6,6 0 0 1 40,24 Z" />
+    </group>
+
+    <!-- Documento con esquina doblada y muesca en la esquina inferior derecha. -->
+    <path android:pathData="M40,24 H62 L78,40 V71 A13,13 0 0 1 65,84 H40 A6,6 0 0 1 34,78 V30 A6,6 0 0 1 40,24 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="34"
+                android:startY="24"
+                android:endX="78"
+                android:endY="84"
+                android:startColor="#FFFFFFFF"
+                android:centerColor="#FFFAF8FF"
+                android:endColor="#FFF1EDFF" />
+        </aapt:attr>
+    </path>
+
+    <!-- Esquina doblada. -->
+    <path
+        android:fillColor="#FFE8E3FF"
+        android:pathData="M62,24 L78,40 H62 Z" />
+
+    <!-- Líneas de texto. -->
+    <path
+        android:pathData="M38,44 H65"
+        android:strokeColor="#FFC9C4F4"
+        android:strokeWidth="4"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M38,53 H55"
+        android:strokeColor="#FFC9C4F4"
+        android:strokeWidth="4"
+        android:strokeLineCap="round" />
+
+    <!-- Sombra suave del botón. -->
+    <path
+        android:fillColor="#26140C4A"
+        android:pathData="M54,72.3 A11,11 0 1 1 76,72.3 A11,11 0 1 1 54,72.3 Z" />
+
+    <!-- Botón plus alojado en la muesca. -->
+    <path android:pathData="M54.8,71 A10.2,10.2 0 1 1 75.2,71 A10.2,10.2 0 1 1 54.8,71 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="57"
+                android:startY="61"
+                android:endX="74"
+                android:endY="82"
+                android:startColor="#FFC9BFFF"
+                android:centerColor="#FF9383FF"
+                android:endColor="#FF5F4EE8" />
+        </aapt:attr>
+    </path>
+    <path
+        android:pathData="M60.2,71 H69.8 M65,66.2 V75.8"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="3.8"
+        android:strokeLineCap="round" />
+</vector>

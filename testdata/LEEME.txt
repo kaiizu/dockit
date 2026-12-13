@@ -1,0 +1,26 @@
+Archivos de prueba de DocKit
+
+UNIR PDF
+- uno.pdf (2 páginas)
+- dos.pdf (3 páginas)
+Puedes unirlos en ese orden y comprobar que el resultado tiene 5 páginas.
+
+SEPARAR PDF
+- doce.pdf (12 páginas): prueba "Cada página" para generar un ZIP con 12 PDF.
+- También prueba "Por rango" con: 1-3, 5
+
+FOTOS A PDF
+- foto1.jpg y foto2.jpg están en la galería (Pictures/DocKit_Pruebas).
+- Elige una o las dos. Se ajustan a A4 y respetan la orientación.
+
+WORD A PDF
+- documento.docx: tiene título, títulos, listas, negritas, cursivas, acentos y salto de página.
+
+COMPRIMIR PDF
+- escaneado.pdf (647 KB): compara "Equilibrado" y "Máxima reducción".
+- Equilibrado conserva el texto y reduce las imágenes.
+
+PDF CON CONTRASEÑA
+- protegido.pdf: la app debe mostrar un aviso amable, no romperse.
+
+Los archivos que crees se guardan en Descargas/DocKit.

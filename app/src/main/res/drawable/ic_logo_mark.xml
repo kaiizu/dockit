@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Fondo de la marca. -->
+    <path android:pathData="M24,0 H84 A24,24 0 0 1 108,24 V84 A24,24 0 0 1 84,108 H24 A24,24 0 0 1 0,84 V24 A24,24 0 0 1 24,0 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="8"
+                android:startY="6"
+                android:endX="100"
+                android:endY="104"
+                android:startColor="#FFA79AFF"
+                android:centerColor="#FF8272FF"
+                android:endColor="#FF5A49DE" />
+        </aapt:attr>
+    </path>
+
+    <!-- Sombra del documento. -->
+    <group android:translateY="2">
+        <path
+            android:fillColor="#2E140C4A"
+            android:pathData="M38,20 H60 L76,36 V69 A13,13 0 0 1 63,82 H38 A6,6 0 0 1 32,76 V26 A6,6 0 0 1 38,20 Z" />
+    </group>
+
+    <!-- Documento con esquina doblada y muesca. -->
+    <path android:pathData="M38,20 H60 L76,36 V69 A13,13 0 0 1 63,82 H38 A6,6 0 0 1 32,76 V26 A6,6 0 0 1 38,20 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="32"
+                android:startY="20"
+                android:endX="76"
+                android:endY="82"
+                android:startColor="#FFFFFFFF"
+                android:centerColor="#FFFAF8FF"
+                android:endColor="#FFF1EDFF" />
+        </aapt:attr>
+    </path>
+
+    <!-- Esquina doblada. -->
+    <path
+        android:fillColor="#FFE8E3FF"
+        android:pathData="M60,20 L76,36 H60 Z" />
+
+    <!-- Líneas de texto. -->
+    <path
+        android:pathData="M38,42 H64"
+        android:strokeColor="#FFC9C4F4"
+        android:strokeWidth="3.6"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M38,51 H54"
+        android:strokeColor="#FFC9C4F4"
+        android:strokeWidth="3.6"
+        android:strokeLineCap="round" />
+
+    <!-- Sombra del botón. -->
+    <path
+        android:fillColor="#26140C4A"
+        android:pathData="M52.4,70.2 A10.6,10.6 0 1 1 73.6,70.2 A10.6,10.6 0 1 1 52.4,70.2 Z" />
+
+    <!-- Botón plus en la muesca. -->
+    <path android:pathData="M53.2,69 A9.8,9.8 0 1 1 72.8,69 A9.8,9.8 0 1 1 53.2,69 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="55"
+                android:startY="59"
+                android:endX="72"
+                android:endY="80"
+                android:startColor="#FFC9BFFF"
+                android:centerColor="#FF9383FF"
+                android:endColor="#FF5F4EE8" />
+        </aapt:attr>
+    </path>
+    <path
+        android:pathData="M58.4,69 H67.6 M63,64.4 V73.6"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="3.6"
+        android:strokeLineCap="round" />
+</vector>
